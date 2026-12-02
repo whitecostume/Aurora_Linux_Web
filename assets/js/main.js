@@ -192,6 +192,13 @@
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", meta.description);
 
+    var ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", meta.title);
+    var ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute("content", meta.description);
+    var ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.setAttribute("content", isEn ? "en_US" : "zh_CN");
+
     updateGalleryCaption();
 
     try {
