@@ -2,6 +2,9 @@
 
 `linux_ai` 项目（Aurora 极光 Linux 桌面发行版）的产品官网。
 
+站点地址：https://whitecostume.github.io/Aurora_Linux_Web/
+仓库：https://github.com/whitecostume/Aurora_Linux_Web
+
 纯静态站点：无运行时依赖，九种语言预渲染为独立页面，直接托管在 GitHub Pages。
 
 ## 语言

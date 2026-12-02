@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://whitecostume.github.io/linux_web/sitemap.xml
+Sitemap: https://whitecostume.github.io/Aurora_Linux_Web/sitemap.xml

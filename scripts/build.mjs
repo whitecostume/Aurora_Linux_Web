@@ -17,7 +17,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const I18N_DIR = join(root, "src", "i18n");
 const TEMPLATE = join(root, "src", "template.html");
 
-const SITE = "https://whitecostume.github.io/linux_web/";
+const SITE = "https://whitecostume.github.io/Aurora_Linux_Web/";
 const DEFAULT_LOCALE = "zh-CN";
 
 /** Display order of the language menu. */
