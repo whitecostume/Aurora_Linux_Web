@@ -1,0 +1,29 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build localized pages
+        run: node scripts/build.mjs
+
+      # Generated pages are committed so GitHub Pages can serve them directly.
+      # Fail when someone edits a locale or the template without rebuilding.
+      - name: Check generated output is in sync
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Generated pages are out of date. Run 'node scripts/build.mjs' and commit the result."
+            git --no-pager diff --stat
+            exit 1
+          fi

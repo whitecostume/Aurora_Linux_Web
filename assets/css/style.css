@@ -69,6 +69,98 @@ svg {
   max-width: 100%;
 }
 
+/* Script-specific font stacks. CJK webfonts are deliberately not shipped:
+ * a single weight runs into megabytes, so system faces are the right call. */
+html:lang(ja) {
+  --font-sans: "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI",
+    "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
+}
+
+html:lang(ko) {
+  --font-sans: "Inter", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
+    "Source Han Sans KR", sans-serif;
+}
+
+html:lang(zh-CN) {
+  --font-sans: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+}
+
+/* CJK glyphs sit tighter than Latin ones; give body copy a little more air. */
+html:lang(ja) .hero-lead,
+html:lang(ko) .hero-lead,
+html:lang(zh-CN) .hero-lead {
+  line-height: 1.9;
+}
+
+html:lang(ja) .section-lead,
+html:lang(ko) .section-lead,
+html:lang(zh-CN) .section-lead,
+html:lang(ja) .feature-card p,
+html:lang(ko) .feature-card p,
+html:lang(zh-CN) .feature-card p,
+html:lang(ja) .principle-card p,
+html:lang(ko) .principle-card p,
+html:lang(zh-CN) .principle-card p {
+  line-height: 1.85;
+}
+
+/* Headline tracking tuned for wide Latin words and for CJK, which does not
+ * benefit from negative letter-spacing. */
+/* German and Russian compound words need a smaller measure than English, or
+ * the hero headline breaks into single-word lines. The size travels through a
+ * custom property so the mobile media query can scale it in one place. */
+:root {
+  --hero-h1: clamp(3.1rem, 6.2vw, 5.35rem);
+  --hero-h1-mobile: clamp(2.65rem, 11.4vw, 3.5rem);
+}
+
+html:lang(zh-CN) {
+  --hero-h1: clamp(2.9rem, 5.6vw, 4.9rem);
+  --hero-h1-mobile: clamp(2.5rem, 10.8vw, 3.3rem);
+}
+
+html:lang(ja),
+html:lang(ko) {
+  --hero-h1: clamp(2.9rem, 5.6vw, 4.9rem);
+  --hero-h1-mobile: clamp(2.45rem, 10.4vw, 3.2rem);
+}
+
+html:lang(de),
+html:lang(ru) {
+  --hero-h1: clamp(2.5rem, 4.6vw, 4.1rem);
+  --hero-h1-mobile: clamp(2.2rem, 8.6vw, 2.9rem);
+}
+
+html:lang(fr),
+html:lang(es),
+html:lang(pt-BR) {
+  --hero-h1: clamp(2.7rem, 5.2vw, 4.6rem);
+  --hero-h1-mobile: clamp(2.4rem, 9.6vw, 3.1rem);
+}
+
+html:lang(de) .hero-lead,
+html:lang(ru) .hero-lead {
+  max-width: 36em;
+}
+
+html:lang(de) h1,
+html:lang(ru) h1 {
+  letter-spacing: -0.035em;
+}
+
+html:lang(ja) h1,
+html:lang(ko) h1,
+html:lang(zh-CN) h1 {
+  letter-spacing: -0.025em;
+}
+
+html:lang(de) .section-title,
+html:lang(ru) .section-title,
+html:lang(fr) .section-title {
+  letter-spacing: -0.028em;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -229,9 +321,15 @@ code {
   flex-shrink: 0;
 }
 
+.lang-switch {
+  position: relative;
+}
+
 .lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   height: 34px;
-  min-width: 42px;
   padding: 0 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -242,10 +340,82 @@ code {
   transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
 }
 
-.lang-toggle:hover {
+.lang-toggle svg {
+  opacity: 0.7;
+}
+
+.lang-toggle:hover,
+.lang-toggle[aria-expanded="true"] {
   color: var(--text);
   border-color: var(--line-strong);
   background: var(--surface);
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 120;
+  width: 218px;
+  max-height: min(430px, 70vh);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: rgba(12, 13, 19, 0.96);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.9);
+  animation: lang-in 0.16s var(--ease);
+}
+
+.lang-menu[hidden] {
+  display: none;
+}
+
+@keyframes lang-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.lang-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--text-dim);
+  transition: background 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.lang-menu a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+.lang-menu a.is-active {
+  background: rgba(91, 140, 255, 0.12);
+  color: var(--text);
+}
+
+.lang-menu a.is-active .lang-code {
+  color: var(--blue);
+}
+
+.lang-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lang-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+  flex-shrink: 0;
 }
 
 .menu-toggle {
@@ -489,7 +659,7 @@ code {
 
 .hero h1 {
   margin: 26px 0 24px;
-  font-size: clamp(3.1rem, 6.2vw, 5.35rem);
+  font-size: var(--hero-h1);
   font-weight: 640;
   line-height: 1.03;
   letter-spacing: -0.045em;
@@ -1227,7 +1397,7 @@ code {
   display: block;
 }
 
-.security-copy > p[data-i18n="security.lead"] {
+.security-copy > .security-lead {
   margin-top: 18px;
   max-width: 34em;
   font-size: 14.5px;
@@ -1750,7 +1920,7 @@ code {
 
   .hero h1 {
     margin: 22px 0 20px;
-    font-size: clamp(2.65rem, 11.4vw, 3.5rem);
+    font-size: var(--hero-h1-mobile);
   }
 
   .hero-lead {
