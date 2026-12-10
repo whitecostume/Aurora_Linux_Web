@@ -19,7 +19,7 @@
 
 ```
 src/template.html         页面骨架，含 {{placeholder}}
-src/i18n/*.json           九份语言包：meta + 125 个 strings
+src/i18n/*.json           九份语言包：meta + strings
 scripts/build.mjs         构建脚本（零依赖，Node 20+）
         ↓  node scripts/build.mjs
 index.html                zh-CN 默认页
@@ -41,8 +41,7 @@ node --check assets/js/main.js            # JS 语法检查
 
 - 九份语言包的 key 必须**完全一致**，不允许空值；构建脚本会校验并在不一致时失败。
 - `meta` 必须包含 `htmlLang`、`ogLocale`、`nativeName`、`short`、`title`、`description`。
-- 文案里**不要写 HTML**。唯一例外：`architecture.lead` 中的 `{code}` 占位符，
-  构建时替换为 `<code>/usr</code>`。
+- 文案按纯文本处理。
 - 术语保持不译：Mica、Acrylic、Smithay、Flatpak、seccomp、polkit、XWayland、fcitx5 等。
 
 ## 新增语言
@@ -50,8 +49,7 @@ node --check assets/js/main.js            # JS 语法检查
 1. 复制 `src/i18n/en.json` 为 `src/i18n/<locale>.json`，翻译 `strings` 与 `meta`。
 2. 在 `scripts/build.mjs` 的 `ORDER` 数组中登记该 locale（顺序即下拉菜单顺序）。
    未登记会直接构建失败，这是有意设计。
-3. 在 `assets/css/style.css` 的 `html:lang(...)` 规则里补字体栈；
-   若属 CJK 或长词语言，同时调整 `--hero-h1` / `--hero-h1-mobile`。
+3. 若语言需要额外的系统字体，在 `assets/css/style.css` 的 `html:lang(...)` 规则里补字体栈。
 4. 重新构建，并在浏览器里检查该语言的 1440 / 370 两档宽度。
 
 ## 必须注意的实现细节
@@ -65,13 +63,9 @@ node --check assets/js/main.js            # JS 语法检查
   其余占位符一律经过 HTML 转义。不要为了插标记去扩大这个白名单。
 - **`main.js` 只做交互**，不含任何文案：语言切换是普通链接跳转，不是运行时替换 DOM。
   改文案永远不需要动 JS。
-- **字体**：拉丁文用自托管 Inter；CJK **刻意不引入 webfont**（单字重 2–8 MB）。
-  日/韩走系统字体栈，正文行高提高到 1.85–1.9。
-- **标题字号**：由 `--hero-h1` / `--hero-h1-mobile` 两个变量按语言分档。
-  新增长词语言时改变量，不要在 `.hero h1` 上叠加新的 `font-size` 覆盖——
-  那样会盖掉移动端媒体查询。
-- **滚动显现**：`.reveal` 依赖 IntersectionObserver，同时有 rAF 节流的滚动兜底扫描，
-  保证锚点跳转/瞬时滚动时内容不会停在 `opacity: 0`。改动该逻辑后必须测试锚点跳转。
+- **字体**：拉丁文用自托管 Inter，日期用 JetBrains Mono，CJK 使用系统字体以控制资源体积。
+- **标题**：流式字号定义于 `.hero h1`。改文案时检查长标题的换行和窄屏显示。
+- **图库**：截图预渲染。JavaScript 启用时增强为键盘可用的标签页。
 - **动效**：所有动画需尊重 `prefers-reduced-motion`。
 
 ## 改动后的自检清单
@@ -84,9 +78,10 @@ node --check assets/js/main.js            # JS 语法检查
 
 ## 素材与内容来源
 
-- 截图取自 `linux_ai` 仓库的 `out/`（QEMU / llvmpipe 实机渲染），压缩为 WebP。
+- 截图取自 `linux_ai/aurora-linux/out/` 的原生运行画面，压缩为 WebP。
 - 功能与里程碑描述依据该仓库的 `README.md` 与 `docs/status.md`。
   新增内容前先确认仓库里确有对应实现，不要把计划中的功能写成已完成。
+- 构建脚本中的公开版本号、主分支日期和提交分别对应 GitHub Releases 和开发进度。
 
 ## 提交与发布
 

@@ -9,7 +9,6 @@
  * No dependencies. Run with: node scripts/build.mjs
  */
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
-import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,7 +17,11 @@ const I18N_DIR = join(root, "src", "i18n");
 const TEMPLATE = join(root, "src", "template.html");
 
 const SITE = "https://whitecostume.github.io/Aurora_Linux_Web/";
+const PROJECT = "https://github.com/whitecostume/aurora-linux";
 const DEFAULT_LOCALE = "zh-CN";
+const RELEASE_VERSION = "v0.0.2";
+const DEV_DATE = "2026-12-11";
+const DEV_COMMIT = "817d398e636f2fdc6f5b8acd875bad2be9120055";
 
 /** Display order of the language menu. */
 const ORDER = ["zh-CN", "en", "ja", "ko", "de", "fr", "es", "pt-BR", "ru"];
@@ -106,14 +109,9 @@ function langOptions(current, locales) {
   return locales
     .map(([locale, data]) => {
       const active = locale === current;
-      const href = active ? "./" : `${base}${localePath(locale)}`;
+      const href = (active ? "./" : `${base}${localePath(locale)}`) || "./";
       return [
-        `            <li role="none">`,
-        `              <a role="option" href="${href}" hreflang="${escapeHtml(data.meta.htmlLang)}" lang="${escapeHtml(data.meta.htmlLang)}"${active ? ' aria-selected="true" class="is-active"' : ""}>`,
-        `                <span class="lang-name">${escapeHtml(data.meta.nativeName)}</span>`,
-        `                <span class="lang-code">${escapeHtml(data.meta.short)}</span>`,
-        `              </a>`,
-        `            </li>`,
+        `            <li><a href="${href}" hreflang="${escapeHtml(data.meta.htmlLang)}" lang="${escapeHtml(data.meta.htmlLang)}"${active ? ' aria-current="page"' : ""}>${escapeHtml(data.meta.nativeName)}</a></li>`,
       ].join("\n");
     })
     .join("\n");
@@ -127,17 +125,20 @@ function renderPage(locale, data, template, locales) {
     ...data.strings,
     htmlLang: data.meta.htmlLang,
     ogLocale: data.meta.ogLocale,
+    nativeName: data.meta.nativeName,
     short: data.meta.short,
     title: data.meta.title,
     description: data.meta.description,
     canonical: localeUrl(locale),
+    releaseVersion: RELEASE_VERSION,
+    releaseUrl: `${PROJECT}/releases/tag/${RELEASE_VERSION}`,
+    devDate: DEV_DATE,
+    developmentUrl: `${PROJECT}/compare/${RELEASE_VERSION}...${DEV_COMMIT}`,
+    installUrl: `${PROJECT}/blob/main/docs/install${locale === DEFAULT_LOCALE ? ".zh-CN" : ""}.md`,
     base,
     HREFLANG: hreflangBlock(locales),
     LANG_OPTIONS: langOptions(locale, locales),
   };
-
-  // The architecture copy carries a {code} anchor for the /usr token; it is
-  // expanded inside the placeholder replacer below, after escaping.
 
   const used = new Set();
 
@@ -151,13 +152,7 @@ function renderPage(locale, data, template, locales) {
 
     if (RAW.has(key)) return values[key];
 
-    let out = escapeHtml(values[key]);
-    // The architecture copy carries a {code} anchor for the /usr token. Escape
-    // the text first, then inject the only piece of markup the data may request.
-    if (key === "architecture.lead") {
-      out = out.replace("{code}", "<code>/usr</code>");
-    }
-    return out;
+    return escapeHtml(values[key]);
   });
 
   if (html.includes("{{")) {

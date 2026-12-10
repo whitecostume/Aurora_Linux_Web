@@ -1,17 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aurora — un escritorio Linux que no estorba</title>
-  <meta name="description" content="Aurora: una distribución Linux creada desde cero en Rust, con animaciones de resorte, tipografía al píxel y un modelo de permisos que deniega por defecto.">
-  <meta name="theme-color" content="#07080c">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurora Linux | Un escritorio para concentrarte</title>
+  <meta name="description" content="Aurora es un escritorio Linux experimental basado en Fedora Linux 44 bootc. Explora el escritorio Studio, sigue su desarrollo y prueba la ISO en vivo pública.">
+  <meta name="theme-color" content="#04070a">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://whitecostume.github.io/Aurora_Linux_Web/es/">
-  <meta property="og:site_name" content="Aurora 极光">
+  <meta property="og:site_name" content="Aurora Linux">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:title" content="Aurora — un escritorio Linux que no estorba">
-  <meta property="og:description" content="Aurora: una distribución Linux creada desde cero en Rust, con animaciones de resorte, tipografía al píxel y un modelo de permisos que deniega por defecto.">
+  <meta property="og:title" content="Aurora Linux | Un escritorio para concentrarte">
+  <meta property="og:description" content="Aurora es un escritorio Linux experimental basado en Fedora Linux 44 bootc. Explora el escritorio Studio, sigue su desarrollo y prueba la ISO en vivo pública.">
   <meta property="og:image" content="https://whitecostume.github.io/Aurora_Linux_Web/assets/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -28,552 +28,190 @@
   <link rel="alternate" hreflang="pt-BR" href="https://whitecostume.github.io/Aurora_Linux_Web/pt-BR/">
   <link rel="alternate" hreflang="ru" href="https://whitecostume.github.io/Aurora_Linux_Web/ru/">
   <link rel="alternate" hreflang="x-default" href="https://whitecostume.github.io/Aurora_Linux_Web/">
-  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" href="../assets/img/studio-mark.png">
   <link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Ir al contenido</a>
 
-  <header class="site-header" id="header">
-    <div class="container nav">
-      <a class="brand" href="#top" aria-label="Aurora 极光">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-          <defs>
-            <linearGradient id="markGradient" x1="10" y1="54" x2="56" y2="10" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#39e3ae"/>
-              <stop offset=".48" stop-color="#5b8cff"/>
-              <stop offset="1" stop-color="#b06bff"/>
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="16" fill="#0a0b10"/>
-          <path d="M13 45c9.5 0 13.5-24 24.5-24 5.5 0 9.6 3.6 12 9" fill="none" stroke="url(#markGradient)" stroke-width="5" stroke-linecap="round"/>
-          <path d="M13 54c9 0 13.2-14.5 23.7-14.5 3.6 0 6.6 1.4 9.1 4" fill="none" stroke="url(#markGradient)" stroke-width="2.6" stroke-linecap="round" opacity=".5"/>
-          <circle cx="49.5" cy="17.5" r="3" fill="#a9f4ff"/>
-        </svg>
-        <span class="brand-word">Aurora</span>
-        <span class="brand-cn">极光</span>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="../assets/img/studio-mark.png" width="32" height="32" alt="">
+        <span>Aurora <span class="brand-suffix">Linux</span></span>
       </a>
-
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#principles">Diseño</a>
-        <a href="#features">Funciones</a>
-        <a href="#gallery">Interfaz</a>
-        <a href="#architecture">Arquitectura</a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#gallery">Escritorio</a>
         <a href="#roadmap">Progreso</a>
+        <a href="#download">Descargar</a>
       </nav>
-
       <div class="nav-actions">
-        <div class="lang-switch">
-          <button class="lang-toggle" id="lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Elegir idioma">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17"/><path d="M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3Z"/></svg>
-            <span id="lang-current">ES</span>
-          </button>
-          <ul class="lang-menu" id="lang-menu" role="listbox" aria-label="Elegir idioma" hidden>
-            <li role="none">
-              <a role="option" href="../" hreflang="zh-CN" lang="zh-CN">
-                <span class="lang-name">简体中文</span>
-                <span class="lang-code">ZH</span>
-              </a>
-            </li>
-            <li role="none">
-              <a role="option" href="../en/" hreflang="en" lang="en">
-                <span class="lang-name">English</span>
-                <span class="lang-code">EN</span>
-              </a>
-            </li>
-            <li role="none">
-              <a role="option" href="../ja/" hreflang="ja" lang="ja">
-                <span class="lang-name">日本語</span>
-                <span class="lang-code">JA</span>
-              </a>
-            </li>
-            <li role="none">
-              <a role="option" href="../ko/" hreflang="ko" lang="ko">
-                <span class="lang-name">한국어</span>
-                <span class="lang-code">KO</span>
-              </a>
-            </li>
-            <li role="none">
-              <a role="option" href="../de/" hreflang="de" lang="de">
-                <span class="lang-name">Deutsch</span>
-                <span class="lang-code">DE</span>
-              </a>
-            </li>
-            <li role="none">
-              <a role="option" href="../fr/" hreflang="fr" lang="fr">
-                <span class="lang-name">Français</span>
-                <span class="lang-code">FR</span>
-              </a>
-            </li>
-            <li role="none">
-              <a role="option" href="./" hreflang="es" lang="es" aria-selected="true" class="is-active">
-                <span class="lang-name">Español</span>
-                <span class="lang-code">ES</span>
-              </a>
-            </li>
-            <li role="none">
-              <a role="option" href="../pt-BR/" hreflang="pt-BR" lang="pt-BR">
-                <span class="lang-name">Português (Brasil)</span>
-                <span class="lang-code">PT</span>
-              </a>
-            </li>
-            <li role="none">
-              <a role="option" href="../ru/" hreflang="ru" lang="ru">
-                <span class="lang-name">Русский</span>
-                <span class="lang-code">RU</span>
-              </a>
-            </li>
+        <details class="language">
+          <summary aria-label="Elegir idioma (Español)">ES <span class="chevron" aria-hidden="true"></span></summary>
+          <ul class="language-list">
+            <li><a href="../" hreflang="zh-CN" lang="zh-CN">简体中文</a></li>
+            <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+            <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+            <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+            <li><a href="./" hreflang="es" lang="es" aria-current="page">Español</a></li>
+            <li><a href="../pt-BR/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+            <li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li>
           </ul>
-        </div>
-        <a class="btn btn-ghost btn-sm nav-github" href="https://github.com/whitecostume" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 .7A11.3 11.3 0 0 0 .7 12c0 5 3.2 9.2 7.7 10.7.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a10.7 10.7 0 0 1 5.6 0c2.2-1.4 3.1-1.1 3.1-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.7 5.2-5.2 5.5.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.3 11.3 0 0 0 23.3 12 11.3 11.3 0 0 0 12 .7Z"/></svg>
-          <span>GitHub</span>
-        </a>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menú">
-          <span></span><span></span>
-        </button>
+        </details>
+        <a class="nav-source" href="https://github.com/whitecostume/aurora-linux">GitHub <span aria-hidden="true">↗</span></a>
       </div>
-    </div>
-    <div class="mobile-menu" id="mobile-menu" hidden>
-      <a href="#principles">Diseño</a>
-      <a href="#features">Funciones</a>
-      <a href="#gallery">Interfaz</a>
-      <a href="#architecture">Arquitectura</a>
-      <a href="#roadmap">Progreso</a>
-      <a href="https://github.com/whitecostume" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </header>
 
-  <main id="main">
-    <!-- Hero -->
-    <section class="hero" id="top">
-      <div class="hero-bg" aria-hidden="true">
-        <div class="aurora aurora-a"></div>
-        <div class="aurora aurora-b"></div>
-        <div class="aurora aurora-c"></div>
-        <div class="hero-grid"></div>
-      </div>
-
-      <div class="container hero-inner">
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
         <div class="hero-copy">
-          <p class="eyebrow reveal">
-            <span class="pulse"></span>
-            <span>proyecto linux_ai · en desarrollo temprano</span>
-          </p>
-          <h1 class="reveal">
-            <span>Un escritorio que</span><br>
-            <span class="gradient-text">no estorba.</span>
-          </h1>
-          <p class="hero-lead reveal">Aurora es una distribución Linux creada desde cero en Rust: animaciones de resorte, tipografía al píxel y un modelo de permisos que deniega por defecto.</p>
-          <div class="hero-actions reveal">
-            <a class="btn btn-primary" href="#features">
-              <span>Explorar funciones</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn-ghost" href="#gallery">
-              <span>Ver la interfaz</span>
-            </a>
+          <p class="product-label">Aurora Studio <span aria-hidden="true"></span> Distribución Linux experimental</p>
+          <h1 id="hero-title">Un escritorio para concentrarte.</h1>
+          <p class="hero-lead">Aurora es una distribución de escritorio experimental basada en Fedora Linux 44 bootc. Usa el teclado, decide a qué pueden acceder las aplicaciones y revierte las actualizaciones del sistema cuando lo necesites.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#download">Descargar <span class="version">v0.0.2</span></a>
+            <a class="button button-secondary" href="#roadmap">Ver el progreso <span aria-hidden="true">↓</span></a>
           </div>
-
-          <dl class="hero-stats reveal">
-            <div class="stat">
-              <dt>Rust</dt>
-              <dd>lenguaje central</dd>
-            </div>
-            <div class="stat">
-              <dt>Wayland</dt>
-              <dd>protocolo nativo</dd>
-            </div>
-            <div class="stat">
-              <dt>8</dt>
-              <dd>hitos</dd>
-            </div>
-            <div class="stat">
-              <dt>18</dt>
-              <dd>escenas automatizadas</dd>
-            </div>
-          </dl>
         </div>
 
-        <div class="hero-visual reveal">
-          <div class="hero-glow" aria-hidden="true"></div>
-          <figure class="screen-frame">
-            <img src="../assets/img/settings-window.webp" width="1280" height="923" alt="Página Apariencia de Ajustes de Aurora: modo oscuro, reducir movimiento, reducir transparencia y color de acento">
-            <figcaption class="screen-caption">
-              <span class="live-dot"></span>
-              <span>Renderizado real · QEMU / llvmpipe</span>
-              <span class="caption-chip">Mica</span>
-            </figcaption>
+        <div class="desktop-preview" data-tabs>
+          <div class="preview-bar">
+            <span class="preview-label"><span class="monitor-icon" aria-hidden="true"></span>Vista del escritorio nativo</span>
+            <div class="theme-tabs" role="tablist" aria-label="Tema de la vista del escritorio" hidden>
+              <button type="button" id="theme-dark" role="tab" aria-controls="desktop-dark" aria-selected="true">Oscuro</button>
+              <button type="button" id="theme-light" role="tab" aria-controls="desktop-light" aria-selected="false" tabindex="-1">Claro</button>
+            </div>
+          </div>
+          <figure id="desktop-dark">
+            <img src="../assets/img/desktop-dark.webp" width="1440" height="900" alt="Escritorio oscuro de Aurora con la barra de espacios de trabajo, el Dock izquierdo, Archivos y Terminal" fetchpriority="high">
           </figure>
-          <div class="float-card float-card-a" aria-hidden="true">
-            <span class="fc-label">Animación de resorte</span>
-            <span class="fc-value">60 fps</span>
-          </div>
-          <div class="float-card float-card-b" aria-hidden="true">
-            <span class="fc-label">Reloj de fotograma</span>
-            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
+          <figure id="desktop-light" hidden>
+            <img src="../assets/img/desktop-light.webp" width="1440" height="900" alt="Escritorio claro de Aurora con Archivos y Terminal abiertos" loading="lazy">
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Principles -->
-    <section class="section" id="principles">
+    <section class="section" id="roadmap" aria-labelledby="progress-title">
       <div class="container">
-        <div class="section-head">
-          <p class="section-index reveal">01 — Diseño</p>
-          <h2 class="section-title reveal">Tres decisiones inquebrantables.</h2>
-          <p class="section-lead reveal">No una pila de funciones, sino los cimientos de un escritorio, medibles y cubiertos por pruebas de regresión.</p>
+        <div class="section-heading">
+          <div>
+            <h2 id="progress-title">Progreso del desarrollo</h2>
+            <p>El trabajo reciente lleva el texto ampliado y la navegación con teclado a los paneles, la pantalla de bloqueo y los ajustes del sistema.</p>
+          </div>
+          <p class="snapshot"><span class="status-dot" aria-hidden="true"></span>Rama principal <time datetime="2026-12-11">2026-12-11</time></p>
         </div>
 
-        <div class="principles-grid">
-          <article class="principle-card reveal">
-            <div class="principle-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 14c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-4 5-4 2.5 4 3 4"/><path d="M3 19c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-4 5-4 2.5 4 3 4" opacity=".45"/><path d="M3 9c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-4 5-4 2.5 4 3 4" opacity=".2"/></svg>
-            </div>
-            <span class="principle-num">01</span>
-            <h3>El movimiento tiene física</h3>
-            <p>Un sistema de movimiento basado en resortes sincronizado con el vblank. Abrir y cerrar ventanas, acoplar, cambiar de espacio y la vista general comparten un único modelo temporal.</p>
-            <ul class="tag-list">
-              <li>Spring</li>
-              <li>60 / 120 / 144 Hz</li>
-              <li>Reduce motion</li>
-            </ul>
-          </article>
+        <div class="progress-grid">
+          <div>
+            <ol class="timeline">
+              <li>
+                <time datetime="2026-12-11">2026-12-11</time>
+                <div><h3>Texto ampliado en Pantalla e Idioma</h3><p>Ambas páginas se adaptan al cambiar el tamaño del texto. Puedes elegir la resolución, la escala y el idioma del sistema con el teclado.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-12-10">2026-12-10</time>
+                <div><h3>Teclado en paneles y pantalla de bloqueo</h3><p>El lanzador, los ajustes rápidos, las notificaciones, el centro inteligente y la pantalla de bloqueo admiten texto al 125 % y 150 %, con mejoras en el foco y el desplazamiento.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-12-09">2026-12-09</time>
+                <div><h3>Calendario y ajustes de accesibilidad</h3><p>La aplicación Calendario admite eventos recurrentes. Los ajustes de accesibilidad reúnen el tamaño del texto, el contraste alto, las animaciones y la transparencia.</p></div>
+              </li>
+            </ol>
+            <a class="text-link" href="https://github.com/whitecostume/aurora-linux/compare/v0.0.2...817d398e636f2fdc6f5b8acd875bad2be9120055">Ver los commits <span aria-hidden="true">↗</span></a>
+          </div>
 
-          <article class="principle-card reveal">
-            <div class="principle-icon type-icon" aria-hidden="true">Aa</div>
-            <span class="principle-num">02</span>
-            <h3>La tipografía es la interfaz</h3>
-            <p>Inter, Noto Sans CJK y JetBrains Mono con líneas base explícitas, alturas de línea y colocación subpíxel. El resultado queda fijado por pruebas de imagen de referencia.</p>
-            <ul class="tag-list">
-              <li>Inter</li>
-              <li>Noto Sans CJK</li>
-              <li>JetBrains Mono</li>
-            </ul>
-          </article>
-
-          <article class="principle-card reveal">
-            <div class="principle-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 2.9 8.4 7 9.8 4.1-1.4 7-5.4 7-9.8V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <article class="progress-card">
+            <figure>
+              <img src="../assets/img/display-settings.webp" width="1440" height="900" alt="Ajustes de pantalla de Aurora con el menú de resolución abierto y el texto al 150 %" loading="lazy">
+              <figcaption>Captura nativa · Ajustes de pantalla · Texto al 150 %</figcaption>
+            </figure>
+            <div class="progress-next">
+              <h3>Próximos pasos</h3>
+              <p>Ampliar la cobertura a otros ajustes y aplicaciones propias, y verificar la salida de vídeo en equipos físicos con dos GPU.</p>
             </div>
-            <span class="principle-num">03</span>
-            <h3>Denegar por defecto</h3>
-            <p>Las aplicaciones solo escriben en su propio espacio y el sistema es de solo lectura. Los permisos de red, D-Bus y Wayland se conceden uno a uno. Cada operación privilegiada pasa por una interfaz estrecha y auditable.</p>
-            <ul class="tag-list">
-              <li>App space</li>
-              <li>seccomp</li>
-              <li>políticas Ed25519</li>
-            </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Features -->
-    <section class="section section-tinted" id="features">
+    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
       <div class="container">
-        <div class="section-head">
-          <p class="section-index reveal">02 — Funciones</p>
-          <h2 class="section-title reveal">Los detalles son todo el escritorio.</h2>
-          <p class="section-lead reveal">Del desenfoque de ventanas a los métodos de entrada, cada componente crece de forma nativa dentro de este sistema.</p>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5.2"/><circle cx="15" cy="15" r="5.2" opacity=".55"/></svg>
-            </div>
-            <h3>Mica &amp; Acrylic</h3>
-            <p>Una cadena doble de desenfoque Kawase muestrea el fondo en barras de título, paneles y notificaciones. Al desactivar Reducir transparencia, todo vuelve a ser opaco.</p>
-            <span class="feature-meta">GPU · cadena de cuatro niveles</span>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="8" height="16" rx="1.6"/><rect x="13" y="4" width="8" height="16" rx="1.6" opacity=".5"/></svg>
-            </div>
-            <h3>Acoplamiento de ventanas</h3>
-            <p>Zonas de acoplamiento estilo Windows 11: mitades, maximizar arriba y cuartos. Vista previa al arrastrar y colocación con resorte al soltar.</p>
-            <span class="feature-meta">Super + ← ↑ → ↓</span>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 11V7.5a1.5 1.5 0 0 1 3 0V11"/><path d="M10 10V6.5a1.5 1.5 0 0 1 3 0V10"/><path d="M13 10V7.5a1.5 1.5 0 0 1 3 0V12"/><path d="M16 11V9.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5.2-3L4.6 14a1.5 1.5 0 0 1 2.5-1.6L8 13.5"/></svg>
-            </div>
-            <h3>Espacios con tres dedos</h3>
-            <p>Los espacios siguen a tres dedos en 1:1. Al superar el 28 % del recorrido o un gesto rápido se confirma; si no, vuelve con resorte.</p>
-            <span class="feature-meta">Táctil · seguimiento 1:1</span>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><path d="M17 13.5v7M13.5 17h7"/></svg>
-            </div>
-            <h3>Lanzador</h3>
-            <p>Escanea las entradas .desktop del sistema y busca por nombre y app-id. Flechas e Intro, con cada aplicación lanzada en su propio app space.</p>
-            <span class="feature-meta">Super + Space</span>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></svg>
-            </div>
-            <h3>Terminal nativa</h3>
-            <p>Un analizador VT completo de alacritty_terminal sobre un pty real: colores, negrita, formas de cursor, historial, SIGWINCH y celdas monoespaciadas exactas.</p>
-            <span class="feature-meta">alacritty + portable-pty</span>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2h9A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-10Z"/></svg>
-            </div>
-            <h3>Gestor de archivos</h3>
-            <p>Barra lateral, orden con carpetas primero, panel de detalles y navegación completa por teclado. Abrir archivos pasa por el portal de documentos.</p>
-            <span class="feature-meta">Aplicación propia</span>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2.2"/><path d="M7 10h.01M11 10h.01M15 10h.01M18 10h.01M7 13h.01M11 13h.01M15 13h.01M18 13h.01M8 16h8"/></svg>
-            </div>
-            <h3>Métodos de entrada</h3>
-            <p>text-input-v3, ventanas de entrada y gestión de teclado virtual están implementados de forma nativa. El pinyin de fcitx5 se ha verificado de extremo a extremo.</p>
-            <span class="feature-meta">text-input-v3 · fcitx5</span>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg>
-            </div>
-            <h3>Pantalla de bloqueo</h3>
-            <p>ext-session-lock-v1 más desbloqueo PAM. Desde la solicitud de bloqueo solo se dibuja la superficie de bloqueo: ningún píxel de ventana sobrevive.</p>
-            <span class="feature-meta">PAM · ext-session-lock-v1</span>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 4v3M5 11v9M12 4v9M12 17v3M19 4v5M19 13v7"/><circle cx="5" cy="9" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="19" cy="11" r="2"/></svg>
-            </div>
-            <h3>Centro de control</h3>
-            <p>Lecturas en vivo de batería y red, interruptores de modo oscuro, reducir movimiento y transparencia que se aplican al instante. Los OSD de volumen y brillo también son nativos.</p>
-            <span class="feature-meta">Super + A</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Gallery -->
-    <section class="section" id="gallery">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-index reveal">03 — Interfaz</p>
-          <h2 class="section-title reveal">No es un maqueta.</h2>
-          <p class="section-lead reveal">Cada imagen de abajo proviene del compositor en desarrollo. Elige una entrada para cambiar la vista previa.</p>
-        </div>
-
-        <div class="gallery-layout reveal">
-          <div class="gallery-stage">
-            <div class="gallery-frame">
-              <img id="gallery-image" src="../assets/img/settings.webp" width="1280" height="800" alt="Ajustes" loading="lazy">
-              <div class="gallery-sheen" aria-hidden="true"></div>
-            </div>
-            <p class="gallery-caption" id="gallery-caption">Ajustes — apariencia, red, sonido, permisos y acerca de. Los cambios de tema se aplican en vivo a todo el escritorio.</p>
+        <div class="section-heading">
+          <div>
+            <h2 id="gallery-title">Explora el escritorio</h2>
+            <p>Capturas de la versión de desarrollo de Aurora.</p>
           </div>
-
-          <div class="gallery-tabs" role="tablist" aria-label="Interfaz">
-            <button class="gallery-tab is-active" type="button" role="tab" aria-selected="true" data-image="../assets/img/settings.webp" data-caption="Ajustes — apariencia, red, sonido, permisos y acerca de. Los cambios de tema se aplican en vivo a todo el escritorio." data-title="Ajustes">
-              <span class="tab-index">01</span>
-              <span class="tab-text"><strong>Ajustes</strong><small>cinco páginas, efecto inmediato</small></span>
-              <span class="tab-arrow">↗</span>
-            </button>
-            <button class="gallery-tab" type="button" role="tab" aria-selected="false" data-image="../assets/img/files.webp" data-caption="Archivos — barra lateral, lista ordenable y panel de detalles, dibujados por completo con la pila de texto nativa." data-title="Archivos">
-              <span class="tab-index">02</span>
-              <span class="tab-text"><strong>Archivos</strong><small>explorar, detalles, teclado</small></span>
-              <span class="tab-arrow">↗</span>
-            </button>
-            <button class="gallery-tab" type="button" role="tab" aria-selected="false" data-image="../assets/img/control-centre.webp" data-caption="Centro de control — datos de batería y red en vivo; los interruptores de tema escriben directamente en los ajustes compartidos." data-title="Centro de control">
-              <span class="tab-index">03</span>
-              <span class="tab-text"><strong>Centro de control</strong><small>estado del sistema e interruptores</small></span>
-              <span class="tab-arrow">↗</span>
-            </button>
-            <button class="gallery-tab" type="button" role="tab" aria-selected="false" data-image="../assets/img/lock.webp" data-caption="Pantalla de bloqueo — solo se dibuja la superficie de bloqueo desde la solicitud; PAM restaura la sesión después." data-title="Pantalla de bloqueo">
-              <span class="tab-index">04</span>
-              <span class="tab-text"><strong>Pantalla de bloqueo</strong><small>desbloqueo PAM, sin filtraciones</small></span>
-              <span class="tab-arrow">↗</span>
-            </button>
-            <button class="gallery-tab" type="button" role="tab" aria-selected="false" data-image="../assets/img/terminal.webp" data-caption="Terminal — un analizador VT real sobre un pty, celdas monoespaciadas exactas y pulsaciones que llegan directas al shell." data-title="Terminal">
-              <span class="tab-index">05</span>
-              <span class="tab-text"><strong>Terminal</strong><small>analizador VT completo</small></span>
-              <span class="tab-arrow">↗</span>
-            </button>
+        </div>
+        <div class="gallery" data-tabs>
+          <div class="gallery-tabs" role="tablist" aria-label="Escritorio" hidden>
+            <button type="button" id="tab-launcher" role="tab" aria-controls="scene-launcher" aria-selected="true">Lanzador unificado<span aria-hidden="true">↗</span></button>
+            <button type="button" id="tab-quick" role="tab" aria-controls="scene-quick" aria-selected="false" tabindex="-1">Ajustes rápidos<span aria-hidden="true">↗</span></button>
+            <button type="button" id="tab-calendar" role="tab" aria-controls="scene-calendar" aria-selected="false" tabindex="-1">Calendario de la barra<span aria-hidden="true">↗</span></button>
+            <button type="button" id="tab-lock" role="tab" aria-controls="scene-lock" aria-selected="false" tabindex="-1">Pantalla de bloqueo<span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="gallery-panels">
+            <figure id="scene-launcher">
+              <img src="../assets/img/studio-launcher.webp" width="1440" height="900" alt="Lanzador a pantalla completa con buscador, elementos recientes y cuadrícula de aplicaciones" loading="lazy">
+              <figcaption><strong>Lanzador unificado</strong> <span>Busca aplicaciones, archivos y ajustes en un mismo sitio.</span></figcaption>
+            </figure>
+            <figure id="scene-quick">
+              <img src="../assets/img/studio-quick.webp" width="1440" height="900" alt="Panel a la derecha con interruptores y controles de volumen y brillo" loading="lazy">
+              <figcaption><strong>Ajustes rápidos</strong> <span>Gestiona conexiones, No molestar, volumen y brillo desde un solo panel.</span></figcaption>
+            </figure>
+            <figure id="scene-calendar">
+              <img src="../assets/img/studio-calendar.webp" width="1440" height="900" alt="Vista mensual y agenda del día seleccionado debajo de la barra superior" loading="lazy">
+              <figcaption><strong>Calendario de la barra</strong> <span>Consulta tu agenda desde el reloj o abre Calendario para programar eventos recurrentes.</span></figcaption>
+            </figure>
+            <figure id="scene-lock">
+              <img src="../assets/img/studio-lock.webp" width="1440" height="900" alt="Pantalla de bloqueo oscura con reloj, campo de contraseña y controles multimedia" loading="lazy">
+              <figcaption><strong>Pantalla de bloqueo</strong> <span>Controla los medios compatibles con la sesión bloqueada y desbloquéala con la contraseña del sistema.</span></figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Architecture -->
-    <section class="section section-tinted" id="architecture">
+    <section class="section" id="features" aria-labelledby="principles">
       <div class="container">
-        <div class="section-head">
-          <p class="section-index reveal">04 — Arquitectura</p>
-          <h2 class="section-title reveal">Del núcleo al píxel, todo bajo control.</h2>
+        <div class="section-heading">
+          <h2 id="principles">Cómo funciona Aurora</h2>
         </div>
-
-        <div class="architecture-grid">
-          <div class="architecture-copy reveal">
-            <p class="architecture-lead">El compositor se basa en Smithay y está escrito en Rust; <code>/usr</code> es una imagen bootc inmutable, así que las actualizaciones son atómicas y reversibles. Las aplicaciones de terceros se ejecutan tras Flatpak / bubblewrap y los portales XDG.</p>
-            <p>El shell, los ajustes, la terminal y el gestor de archivos son clientes Wayland propios que comparten el movimiento y el renderizado de texto con el compositor. Las aplicaciones X11 se componen mediante XWayland.</p>
-            <div class="chip-row" aria-label="Tech stack">
-              <span class="chip">Rust</span>
-              <span class="chip">Smithay</span>
-              <span class="chip">Wayland</span>
-              <span class="chip">GLES</span>
-              <span class="chip">Fedora bootc</span>
-              <span class="chip">Flatpak</span>
-              <span class="chip">XWayland</span>
-              <span class="chip">XDG portals</span>
-            </div>
-          </div>
-
-          <div class="stack-panel reveal" aria-hidden="true">
-            <div class="stack-head">
-              <span class="stack-dot"></span>
-              <span>crates/</span>
-              <span class="stack-path">aurora</span>
-            </div>
-            <ul class="stack-list">
-              <li><code>aurora-comp</code><span>Wayland compositor</span></li>
-              <li><code>aurora-shell</code><span>panel · launcher · overview</span></li>
-              <li><code>aurora-motion</code><span>springs · bezier · timelines</span></li>
-              <li><code>aurora-text</code><span>Inter · Noto CJK · Mono</span></li>
-              <li><code>aurora-term</code><span>VT parser · pty</span></li>
-              <li><code>aurora-files</code><span>file manager</span></li>
-              <li><code>aurora-appd</code><span>sandbox · policy · audit</span></li>
-              <li><code>aurora-updated</code><span>bootc · polkit · rollback</span></li>
-            </ul>
-            <div class="stack-foot">
-              <span class="stack-status"><i></i> workspace green</span>
-              <span>just verify</span>
-            </div>
-          </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <p class="feature-tag">Rust · Smithay · Wayland</p>
+            <h3>El teclado primero</h3>
+            <p>El Dock a la izquierda y la barra superior de espacios de trabajo dejan los controles más usados a mano. Usa el teclado para buscar o cambiar de ventana o espacio de trabajo.</p>
+          </article>
+          <article class="feature-card" id="security">
+            <p class="feature-tag">Flatpak · XDG Portals</p>
+            <h3>Permisos bajo demanda</h3>
+            <p>Las aplicaciones aisladas solicitan acceso a archivos y otras funciones mediante los portales del escritorio. El asistente muestra su plan y pide permiso antes de realizar los cambios del sistema que admite.</p>
+          </article>
+          <article class="feature-card" id="architecture">
+            <p class="feature-tag">Fedora Linux 44 · bootc</p>
+            <h3>Actualizaciones reversibles</h3>
+            <p>Aurora verifica las firmas de las imágenes y prepara las actualizaciones con bootc para el siguiente reinicio. Puedes volver al despliegue anterior cuando sea necesario.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Security -->
-    <section class="section" id="security">
+    <section class="section download-section" id="download" aria-labelledby="download-title">
       <div class="container">
-        <div class="security-panel reveal">
-          <div class="security-copy">
-            <p class="section-index">05 — Permisos</p>
-            <h2 class="section-title">Los permisos no son un diálogo.<br>Son arquitectura.</h2>
-            <p class="security-lead">Cada aplicación tiene su propio app space y la partición del sistema es de solo lectura. Los manifiestos de política están firmados con Ed25519 y las actualizaciones no pueden degradarlos. La auditoría registra el programa, la política y el estado de firma — nunca los argumentos.</p>
-            <a class="text-link" href="#roadmap">
-              <span>Ver los hitos</span>
-              <span aria-hidden="true">→</span>
-            </a>
+        <div class="download-panel">
+          <div>
+            <h2 id="download-title">Prueba Aurora Linux</h2>
+            <p>La versión pública incluye una ISO en vivo para x86-64. Las notas de la versión contienen el comando de descarga de ORAS y un archivo de sumas SHA-256.</p>
           </div>
-
-          <div class="security-metrics">
-            <div class="metric">
-              <span class="metric-value">0700</span>
-              <span class="metric-label">modo del app space</span>
-            </div>
-            <div class="metric">
-              <span class="metric-value">RO</span>
-              <span class="metric-label">sistema de solo lectura</span>
-            </div>
-            <div class="metric">
-              <span class="metric-value">0</span>
-              <span class="metric-label">acceso de red por defecto</span>
-            </div>
-            <div class="metric">
-              <span class="metric-value">Ed25519</span>
-              <span class="metric-label">firmas de los manifiestos</span>
-            </div>
-          </div>
-        </div>
-
-        <ul class="security-list">
-          <li class="reveal"><span class="sl-mark"></span><strong>Aislamiento por namespaces</strong><span>namespaces user / PID / IPC / UTS / cgroup, /tmp privado y sin capabilities.</span></li>
-          <li class="reveal"><span class="sl-mark"></span><strong>Lista de denegación seccomp</strong><span>Bloquea mount, ptrace, BPF, keyrings, perf, carga de módulos y open_by_handle_at.</span></li>
-          <li class="reveal"><span class="sl-mark"></span><strong>D-Bus filtrado</strong><span>Solo son visibles los portales XDG y los nombres declarados; el resto del bus de sesión queda oculto.</span></li>
-          <li class="reveal"><span class="sl-mark"></span><strong>Capacidades restringidas</strong><span>Captura de pantalla, portapapeles, métodos de entrada, bloqueo y Acrylic se limitan a componentes de confianza identificados por su ejecutable.</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Roadmap -->
-    <section class="section section-tinted" id="roadmap">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-index reveal">06 — Progreso</p>
-          <h2 class="section-title reveal">Está tomando forma.</h2>
-          <p class="section-lead reveal">Ocho hitos, desde el esqueleto del compositor hasta el instalador. Actualizado el 2026-12-03; las pruebas del repositorio son la referencia.</p>
-        </div>
-
-        <div class="roadmap reveal">
-          <div class="roadmap-row is-done">
-            <div class="rm-name"><span>M0</span><div><strong>Cimientos</strong><small>espacio de trabajo, pruebas de movimiento, muestra tipográfica, tres backends</small></div></div>
-            <div class="rm-bar"><i style="--p:100%"></i></div>
-            <span class="rm-badge">Hecho</span>
-          </div>
-          <div class="roadmap-row is-progress">
-            <div class="rm-name"><span>M1</span><div><strong>Compositor</strong><small>DRM / libseat / libinput / GBM, xdg-shell, banco de pruebas QEMU</small></div></div>
-            <div class="rm-bar"><i style="--p:85%"></i></div>
-            <span class="rm-pct">85%</span>
-          </div>
-          <div class="roadmap-row is-progress">
-            <div class="rm-name"><span>M2</span><div><strong>Movimiento</strong><small>resortes, acoplamiento Win11, Mica / Acrylic, gesto de tres dedos</small></div></div>
-            <div class="rm-bar"><i style="--p:85%"></i></div>
-            <span class="rm-pct">85%</span>
-          </div>
-          <div class="roadmap-row is-done">
-            <div class="rm-name"><span>M3</span><div><strong>Shell y apps clave</strong><small>lanzador, espacios, vista general, notificaciones, ajustes, terminal, IME, portal de documentos</small></div></div>
-            <div class="rm-bar"><i style="--p:100%"></i></div>
-            <span class="rm-badge">Hecho</span>
-          </div>
-          <div class="roadmap-row is-progress">
-            <div class="rm-name"><span>M4</span><div><strong>Experiencia de escritorio</strong><small>bloqueo, OSD, centro de control, gestor de archivos, restauración de sesión, XWayland</small></div></div>
-            <div class="rm-bar"><i style="--p:92%"></i></div>
-            <span class="rm-pct">92%</span>
-          </div>
-          <div class="roadmap-row is-progress">
-            <div class="rm-name"><span>M5</span><div><strong>Modelo de permisos</strong><small>app space, seccomp, políticas firmadas, Flatpak, cgroups, auditoría, FUSE</small></div></div>
-            <div class="rm-bar"><i style="--p:90%"></i></div>
-            <span class="rm-pct">90%</span>
-          </div>
-          <div class="roadmap-row is-progress">
-            <div class="rm-name"><span>M6</span><div><strong>Actualizaciones atómicas</strong><small>API D-Bus Update1 y polkit; imagen y centro de actualizaciones pendientes</small></div></div>
-            <div class="rm-bar"><i style="--p:40%"></i></div>
-            <span class="rm-pct">40%</span>
-          </div>
-          <div class="roadmap-row is-todo">
-            <div class="rm-name"><span>M7</span><div><strong>Instalador y rendimiento</strong><small>instalador, asistente de primer arranque, umbrales de rendimiento</small></div></div>
-            <div class="rm-bar"><i style="--p:0%"></i></div>
-            <span class="rm-badge rm-todo">Planeado</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta-section">
-      <div class="container">
-        <div class="cta-panel reveal">
-          <div class="cta-glow" aria-hidden="true"></div>
-          <p class="eyebrow"><span class="pulse"></span><span>En desarrollo · síguenos</span></p>
-          <h2>Un escritorio más tranquilo,<br>que toma forma.</h2>
-          <p>El código central tiene doble licencia MIT OR Apache-2.0. Sigue el proyecto o empieza por la arquitectura y el modelo de seguridad para ver sus compensaciones.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/whitecostume" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 .7A11.3 11.3 0 0 0 .7 12c0 5 3.2 9.2 7.7 10.7.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a10.7 10.7 0 0 1 5.6 0c2.2-1.4 3.1-1.1 3.1-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.7 5.2-5.2 5.5.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.3 11.3 0 0 0 23.3 12 11.3 11.3 0 0 0 12 .7Z"/></svg>
-              <span>Seguir en GitHub</span>
-            </a>
-            <a class="btn btn-ghost" href="#architecture">Leer la arquitectura</a>
+          <div class="download-actions">
+            <a class="button button-primary" href="https://github.com/whitecostume/aurora-linux/releases/tag/v0.0.2">Ver la versión <span class="version">v0.0.2</span> <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="https://github.com/whitecostume/aurora-linux/blob/main/docs/install.md">Guía de instalación <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -582,36 +220,17 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <a class="brand" href="#top" aria-label="Aurora 极光">
-          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="16" fill="#0a0b10"/>
-            <path d="M13 45c9.5 0 13.5-24 24.5-24 5.5 0 9.6 3.6 12 9" fill="none" stroke="url(#markGradient)" stroke-width="5" stroke-linecap="round"/>
-            <path d="M13 54c9 0 13.2-14.5 23.7-14.5 3.6 0 6.6 1.4 9.1 4" fill="none" stroke="url(#markGradient)" stroke-width="2.6" stroke-linecap="round" opacity=".5"/>
-            <circle cx="49.5" cy="17.5" r="3" fill="#a9f4ff"/>
-          </svg>
-          <span class="brand-word">Aurora</span>
-          <span class="brand-cn">极光</span>
-        </a>
-        <p>Una distribución Linux creada desde cero en Rust.</p>
-      </div>
-
-      <nav class="footer-links" aria-label="Footer">
-        <a href="#principles">Diseño</a>
-        <a href="#features">Funciones</a>
-        <a href="#gallery">Interfaz</a>
-        <a href="#architecture">Arquitectura</a>
-        <a href="#roadmap">Progreso</a>
-        <a href="https://github.com/whitecostume/Aurora_Linux_Web" target="_blank" rel="noopener">Código del sitio</a>
+      <a class="brand" href="#top">
+        <img src="../assets/img/studio-mark.png" width="26" height="26" alt="">
+        <span>Aurora <span class="brand-suffix">Linux</span></span>
+      </a>
+      <nav aria-label="Navegación del pie de página">
+        <a href="https://github.com/whitecostume/aurora-linux/wiki">Wiki</a>
+        <a href="https://github.com/whitecostume/aurora-linux">Código del proyecto</a>
+        <a href="https://github.com/whitecostume/Aurora_Linux_Web">Código del sitio</a>
       </nav>
     </div>
-
-    <div class="container footer-meta">
-      <p>© <span id="year">2026</span> Aurora · linux_ai proyecto · código central MIT OR Apache-2.0</p>
-      <p>Sitio estático · alojado en GitHub Pages</p>
-    </div>
   </footer>
-
   <script src="../assets/js/main.js" defer></script>
 </body>
 </html>
