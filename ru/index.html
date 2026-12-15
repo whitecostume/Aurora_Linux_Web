@@ -1,21 +1,24 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aurora Linux | Рабочий стол для сосредоточенной работы</title>
-  <meta name="description" content="Aurora — экспериментальный рабочий стол Linux на базе Fedora Linux 44 bootc. Посмотрите интерфейс Studio, следите за разработкой и попробуйте общедоступный Live ISO.">
-  <meta name="theme-color" content="#04070a">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Aurora — тихий и быстрый рабочий стол Linux</title>
+  <meta name="description" content="Aurora — дистрибутив Linux для рабочего стола на Rust и Smithay, построенный на Fedora 44 bootc. Клавиатура в приоритете, явные разрешения и обновления с откатом.">
+  <meta name="theme-color" content="#f4f8f6">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://whitecostume.github.io/Aurora_Linux_Web/ru/">
-  <meta property="og:site_name" content="Aurora Linux">
+  <meta property="og:site_name" content="Aurora 极光">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Aurora Linux | Рабочий стол для сосредоточенной работы">
-  <meta property="og:description" content="Aurora — экспериментальный рабочий стол Linux на базе Fedora Linux 44 bootc. Посмотрите интерфейс Studio, следите за разработкой и попробуйте общедоступный Live ISO.">
+  <meta property="og:title" content="Aurora — тихий и быстрый рабочий стол Linux">
+  <meta property="og:description" content="Aurora — дистрибутив Linux для рабочего стола на Rust и Smithay, построенный на Fedora 44 bootc. Клавиатура в приоритете, явные разрешения и обновления с откатом.">
   <meta property="og:image" content="https://whitecostume.github.io/Aurora_Linux_Web/assets/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aurora — тихий и быстрый рабочий стол Linux">
+  <meta name="twitter:description" content="Aurora — дистрибутив Linux для рабочего стола на Rust и Smithay, построенный на Fedora 44 bootc. Клавиатура в приоритете, явные разрешения и обновления с откатом.">
   <meta name="twitter:image" content="https://whitecostume.github.io/Aurora_Linux_Web/assets/img/og.jpg">
   <link rel="canonical" href="https://whitecostume.github.io/Aurora_Linux_Web/ru/">
   <link rel="alternate" hreflang="zh-CN" href="https://whitecostume.github.io/Aurora_Linux_Web/">
@@ -28,190 +31,516 @@
   <link rel="alternate" hreflang="pt-BR" href="https://whitecostume.github.io/Aurora_Linux_Web/pt-BR/">
   <link rel="alternate" hreflang="ru" href="https://whitecostume.github.io/Aurora_Linux_Web/ru/">
   <link rel="alternate" hreflang="x-default" href="https://whitecostume.github.io/Aurora_Linux_Web/">
-  <link rel="icon" type="image/png" href="../assets/img/studio-mark.png">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body id="top">
-  <a class="skip-link" href="#main">К содержимому</a>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
-  <header class="site-header">
+  <header class="site-header" id="header">
     <div class="container header-inner">
-      <a class="brand" href="#top">
-        <img src="../assets/img/studio-mark.png" width="32" height="32" alt="">
-        <span>Aurora <span class="brand-suffix">Linux</span></span>
+      <a class="brand" href="#top" aria-label="Aurora">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6c.55 4.9 2.7 7.05 7.6 7.6-4.9.55-7.05 2.7-7.6 7.6-.55-4.9-2.7-7.05-7.6-7.6 4.9-.55 7.05-2.7 7.6-7.6Z"/><path d="M19.2 15.9c.22 1.9 1 2.68 2.9 2.9-1.9.22-2.68 1-2.9 2.9-.22-1.9-1-2.68-2.9-2.9 1.9-.22 2.68-1 2.9-2.9Z"/></svg>
+        </span>
+        <span class="brand-name">Aurora</span>
+        <span class="brand-sub">Linux</span>
       </a>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <a href="#gallery">Рабочий стол</a>
-        <a href="#roadmap">Ход разработки</a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#design">Дизайн</a>
+        <a href="#experience">Опыт</a>
+        <a href="#trust">Безопасность</a>
+        <a href="#architecture">Архитектура</a>
         <a href="#download">Скачать</a>
       </nav>
-      <div class="nav-actions">
-        <details class="language">
-          <summary aria-label="Выбрать язык (Русский)">RU <span class="chevron" aria-hidden="true"></span></summary>
-          <ul class="language-list">
-            <li><a href="../" hreflang="zh-CN" lang="zh-CN">简体中文</a></li>
-            <li><a href="../en/" hreflang="en" lang="en">English</a></li>
-            <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
-            <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
-            <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
-            <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
-            <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
-            <li><a href="../pt-BR/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
-            <li><a href="./" hreflang="ru" lang="ru" aria-current="page">Русский</a></li>
+
+      <div class="header-actions">
+        <div class="lang-switch">
+          <button class="lang-toggle" id="lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Выбрать язык">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17"/><path d="M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3Z"/></svg>
+            <span id="lang-current">RU</span>
+            <svg class="lang-caret" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="listbox" aria-label="Выбрать язык" hidden>
+            <li role="none">
+              <a role="option" href="../index.html" hreflang="zh-CN" lang="zh-CN" data-locale="zh-CN">
+                <span class="lang-name">简体中文</span>
+                <span class="lang-code">ZH</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../en/index.html" hreflang="en" lang="en" data-locale="en">
+                <span class="lang-name">English</span>
+                <span class="lang-code">EN</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../ja/index.html" hreflang="ja" lang="ja" data-locale="ja">
+                <span class="lang-name">日本語</span>
+                <span class="lang-code">JA</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../ko/index.html" hreflang="ko" lang="ko" data-locale="ko">
+                <span class="lang-name">한국어</span>
+                <span class="lang-code">KO</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../de/index.html" hreflang="de" lang="de" data-locale="de">
+                <span class="lang-name">Deutsch</span>
+                <span class="lang-code">DE</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../fr/index.html" hreflang="fr" lang="fr" data-locale="fr">
+                <span class="lang-name">Français</span>
+                <span class="lang-code">FR</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../es/index.html" hreflang="es" lang="es" data-locale="es">
+                <span class="lang-name">Español</span>
+                <span class="lang-code">ES</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../pt-BR/index.html" hreflang="pt-BR" lang="pt-BR" data-locale="pt-BR">
+                <span class="lang-name">Português (Brasil)</span>
+                <span class="lang-code">PT</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="./index.html" hreflang="ru" lang="ru" data-locale="ru" aria-selected="true" class="is-active">
+                <span class="lang-name">Русский</span>
+                <span class="lang-code">RU</span>
+              </a>
+            </li>
           </ul>
-        </details>
-        <a class="nav-source" href="https://github.com/whitecostume/aurora-linux">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <a class="icon-btn header-github" href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M12 .7A11.3 11.3 0 0 0 .7 12c0 5 3.2 9.2 7.7 10.7.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a10.7 10.7 0 0 1 5.6 0c2.2-1.4 3.1-1.1 3.1-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.7 5.2-5.2 5.5.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.3 11.3 0 0 0 23.3 12 11.3 11.3 0 0 0 12 .7Z"/></svg>
+        </a>
+
+        <a class="btn btn-primary btn-sm header-cta" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+          <span>Скачать</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Меню" data-open-label="Меню" data-close-label="Закрыть меню">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Основная навигация" hidden>
+      <a href="#design">Дизайн</a>
+      <a href="#experience">Опыт</a>
+      <a href="#trust">Безопасность</a>
+      <a href="#architecture">Архитектура</a>
+      <a href="#download">Скачать</a>
+      <div class="mobile-menu-foot">
+        <a class="btn btn-primary" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">Скачать Aurora</a>
+        <a class="btn btn-secondary" href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
   </header>
 
-  <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
       <div class="container">
-        <div class="hero-copy">
-          <p class="product-label">Aurora Studio <span aria-hidden="true"></span> Экспериментальный дистрибутив Linux</p>
-          <h1 id="hero-title">Рабочий стол для сосредоточенной работы.</h1>
-          <p class="hero-lead">Aurora — экспериментальный настольный дистрибутив на базе Fedora Linux 44 bootc. Управляйте рабочим столом с клавиатуры, решайте, к чему имеют доступ приложения, и при необходимости отменяйте обновления системы.</p>
-          <div class="actions">
-            <a class="button button-primary" href="#download">Скачать <span class="version">v0.0.2</span></a>
-            <a class="button button-secondary" href="#roadmap">Ход разработки <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-
-        <div class="desktop-preview" data-tabs>
-          <div class="preview-bar">
-            <span class="preview-label"><span class="monitor-icon" aria-hidden="true"></span>Рабочий стол Aurora</span>
-            <div class="theme-tabs" role="tablist" aria-label="Тема рабочего стола на снимке" hidden>
-              <button type="button" id="theme-dark" role="tab" aria-controls="desktop-dark" aria-selected="true">Тёмная</button>
-              <button type="button" id="theme-light" role="tab" aria-controls="desktop-light" aria-selected="false" tabindex="-1">Светлая</button>
+        <div class="hero-head">
+          <p class="eyebrow eyebrow--pill reveal"><span class="status-dot" aria-hidden="true"></span><span>Экспериментальный предпросмотр · на Fedora Linux 44 bootc</span></p>
+          <h1 class="reveal">
+            <span class="hero-line">Тихий, быстрый,</span>
+            <span class="hero-line hero-line--accent">создан для клавиатуры.</span>
+          </h1>
+          <div class="hero-row">
+            <p class="hero-lead reveal">Aurora — дистрибутив Linux для рабочего стола на Rust и Smithay. Ясная типографика, прерываемое движение, ИИ, который сначала спрашивает, и атомарные обновления с откатом.</p>
+            <div class="hero-actions reveal">
+              <a class="btn btn-primary" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2M5 19h14"/></svg>
+                <span>Скачать Aurora</span>
+              </a>
+              <a class="btn btn-secondary" href="#experience">
+                <span>Посмотреть рабочий стол</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
             </div>
           </div>
-          <figure id="desktop-dark">
-            <img src="../assets/img/desktop-dark.webp" width="1440" height="900" alt="Тёмный рабочий стол Aurora с панелью рабочих областей, доком слева, файловым менеджером и терминалом" fetchpriority="high">
-          </figure>
-          <figure id="desktop-light" hidden>
-            <img src="../assets/img/desktop-light.webp" width="1440" height="900" alt="Светлый рабочий стол Aurora с открытыми файловым менеджером и терминалом" loading="lazy">
-          </figure>
+          <ul class="hero-meta reveal">
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>Нативный композитор Rust + Smithay</span></li>
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>Wayland · клавиатура в приоритете</span></li>
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>Подписанные обновления · мгновенный откат</span></li>
+          </ul>
+        </div>
+
+        <div class="stage reveal" id="stage" data-theme="dark">
+          <div class="stage-bar">
+            <div class="stage-id">
+              <span class="stage-live" aria-hidden="true"></span>
+              <span class="stage-name">Рабочий стол Aurora</span>
+              <span class="stage-dim">1440 × 900</span>
+            </div>
+            <div class="theme-switch" role="group" aria-label="Переключить тему предпросмотра рабочего стола">
+              <button class="theme-btn is-active" type="button" data-theme="dark" aria-pressed="true">Тёмная</button>
+              <button class="theme-btn" type="button" data-theme="light" aria-pressed="false">Светлая</button>
+            </div>
+          </div>
+          <div class="stage-screen">
+            <img id="hero-shot" src="../assets/img/desktop-dark-1440.webp"
+              srcset="../assets/img/desktop-dark-960.webp 960w, ../assets/img/desktop-dark-1440.webp 1440w"
+              sizes="(max-width: 640px) calc(100vw - 44px), (max-width: 1280px) calc(100vw - 72px), 1170px"
+              width="1440" height="900" alt="Тёмный дизайн рабочего стола Aurora с Dock слева, файлами и терминалом" fetchpriority="high" decoding="async"
+              data-dark-src="../assets/img/desktop-dark-1440.webp"
+              data-dark-srcset="../assets/img/desktop-dark-960.webp 960w, ../assets/img/desktop-dark-1440.webp 1440w"
+              data-light-src="../assets/img/desktop-light-1440.webp"
+              data-light-srcset="../assets/img/desktop-light-960.webp 960w, ../assets/img/desktop-light-1440.webp 1440w"
+              data-dark-alt="Тёмный дизайн рабочего стола Aurora с Dock слева, файлами и терминалом" data-light-alt="Светлый дизайн рабочего стола Aurora с Dock слева, файлами и терминалом">
+          </div>
+        </div>
+        <p class="stage-note reveal">Дизайн Aurora Studio · 1440 × 900</p>
+      </div>
+    </section>
+
+    <!-- Design principles -->
+    <section class="section design" id="design">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow reveal">01 / Позиция дизайна</p>
+            <h2 class="section-title reveal"><span>Меньше шума,</span><strong>больше контроля.</strong></h2>
+          </div>
+          <p class="section-lead reveal">Удобство важнее красоты. Aurora делает основы рабочего стола измеримыми и проверяемыми: понятные точки входа, спокойная графика и движение, которое можно прервать.</p>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle reveal">
+            <span class="principle-num">01</span>
+            <h3>Тихий, но не невидимый</h3>
+            <p>Чернила вместо чистого чёрного; мята появляется только в фокусе, прогрессе и действиях. Тонкие линии, сдержанные тени и стекло с низким контрастом позволяют содержимому задавать иерархию.</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">02</span>
+            <h3>Клавиатура — первый путь</h3>
+            <p>У лаунчера, обзора окон, рабочих пространств и системных панелей есть прямые сочетания клавиш. Мышь всегда доступна, но с клавиатурой быстрее.</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">03</span>
+            <h3>Сначала спросить, потом сделать</h3>
+            <p>Aurora AI предлагает только поддерживаемые планы действий. Перед записью она показывает область и последствия, ждёт вашего подтверждения и записывает каждый шаг.</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">04</span>
+            <h3>Обновления с откатом</h3>
+            <p>Системный образ доступен только для чтения и проверяется по подписи. Обновления готовятся в фоне, включаются после перезагрузки, и можно вернуться к предыдущему развёртыванию.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="roadmap" aria-labelledby="progress-title">
+    <!-- Experience -->
+    <section class="section section--white experience" id="experience">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-head">
           <div>
-            <h2 id="progress-title">Ход разработки</h2>
-            <p>Увеличенный текст и управление с клавиатуры появились в панелях рабочего стола, на экране блокировки и в системных настройках.</p>
+            <p class="eyebrow reveal">02 / Рабочий стол</p>
+            <h2 class="section-title reveal"><span>Один рабочий стол,</span><strong>целый набор тихих инструментов.</strong></h2>
           </div>
-          <p class="snapshot"><span class="status-dot" aria-hidden="true"></span>Основная ветка <time datetime="2026-12-11">2026-12-11</time></p>
+          <p class="section-lead reveal">Окна, панели, поиск и приложения делят одну типографику, модель движения и модель разрешений. Ничего не приделано снаружи — всё растёт из системы.</p>
         </div>
 
-        <div class="progress-grid">
+        <div class="showcase reveal">
+          <div class="showcase-tabs" role="tablist" aria-label="Выбрать предпросмотр интерфейса">
+            <button class="showcase-tab is-active" type="button" role="tab" id="tab-launcher" aria-controls="showcase-panel" aria-selected="true" tabindex="0"
+              data-image="../assets/img/launcher-1440.webp"
+              data-srcset="../assets/img/launcher-960.webp 960w, ../assets/img/launcher-1440.webp 1440w"
+              data-title="Всё начинается с одного поиска." data-desc="Нажмите одну клавишу, чтобы искать приложения, файлы и настройки. Если ничего не нашлось, передайте вопрос прямо Aurora AI." data-alt="Дизайн лаунчера Aurora с полноэкранной сеткой приложений и единым поиском">
+              <span class="tab-index">01</span><span class="tab-label">Лаунчер</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-smart" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="../assets/img/smart-centre-1440.webp"
+              data-srcset="../assets/img/smart-centre-960.webp 960w, ../assets/img/smart-centre-1440.webp 1440w"
+              data-title="ИИ, уведомления и быстрые настройки в одной панели." data-desc="Измените громкость, подключитесь к сети или посмотрите, что сделал ИИ. Перед записью в систему он показывает план и ждёт подтверждения." data-alt="Дизайн Умного центра Aurora с вкладками ИИ, уведомлений и быстрых настроек">
+              <span class="tab-index">02</span><span class="tab-label">Умный центр</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-overview" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="../assets/img/overview-1440.webp"
+              data-srcset="../assets/img/overview-960.webp 960w, ../assets/img/overview-1440.webp 1440w"
+              data-title="Все окна как на ладони." data-desc="Четыре рабочих пространства рядом. Перетащите окно в другое или нажмите, чтобы сразу переключиться." data-alt="Дизайн обзора окон Aurora с четырьмя рабочими пространствами">
+              <span class="tab-index">03</span><span class="tab-label">Обзор окон</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-lock" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="../assets/img/lock-1440.webp"
+              data-srcset="../assets/img/lock-960.webp 960w, ../assets/img/lock-1440.webp 1440w"
+              data-title="Заблокировали — и никаких следов." data-desc="После запроса блокировки рисуется только экран блокировки. После проверки PAM сеанс возвращается без единого пикселя окон." data-alt="Дизайн экрана блокировки Aurora с большими часами, карточкой пользователя и медиауправлением">
+              <span class="tab-index">04</span><span class="tab-label">Экран блокировки</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-settings" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="../assets/img/settings-light-1440.webp"
+              data-srcset="../assets/img/settings-light-960.webp 960w, ../assets/img/settings-light-1440.webp 1440w"
+              data-title="Темы и детали применяются сразу." data-desc="Тёмная и светлая темы, четыре акцента, уменьшение движения и прозрачности сразу применяются к рабочему столу, лаунчеру и родным приложениям." data-alt="Дизайн настроек Aurora со страницей «Оформление» в светлой теме">
+              <span class="tab-index">05</span><span class="tab-label">Настройки</span>
+            </button>
+          </div>
+
+          <figure class="showcase-figure" id="showcase-panel" role="tabpanel" aria-labelledby="tab-launcher" tabindex="0">
+            <div class="showcase-frame">
+              <img id="showcase-image" src="../assets/img/launcher-1440.webp"
+                srcset="../assets/img/launcher-960.webp 960w, ../assets/img/launcher-1440.webp 1440w"
+                sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) calc(100vw - 48px), 1200px"
+                width="1440" height="900" alt="Дизайн лаунчера Aurora с полноэкранной сеткой приложений и единым поиском" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="showcase-caption">
+              <div class="showcase-copy">
+                <h3 id="showcase-title">Всё начинается с одного поиска.</h3>
+                <p id="showcase-desc">Нажмите одну клавишу, чтобы искать приложения, файлы и настройки. Если ничего не нашлось, передайте вопрос прямо Aurora AI.</p>
+              </div>
+              <span class="shot-note">Дизайн Aurora Studio · 1440 × 900</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="capabilities">
+          <article class="capability reveal">
+            <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></span>
+            <h3>Прерываемое движение</h3>
+            <p>Окна, панели и рабочие пространства используют одну пружинную модель времени. Новое действие перехватывает управление в любой момент; при уменьшении движения остаются только необходимые затухания.</p>
+            <span class="cap-meta">SNAPPY 420 / 30 · GENTLE 220 / 26</span>
+          </article>
+          <article class="capability reveal">
+            <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M12 6v12M8.5 18h7"/><path d="M4 20h16" opacity=".35"/></svg></span>
+            <h3>Типографика для чтения</h3>
+            <p>Inter, Noto Sans SC и JetBrains Mono с явными базовыми линиями, интерлиньяжем и моноширинными ячейками. Эталонные изображения фиксируют вёрстку.</p>
+            <span class="cap-meta">Inter · Noto Sans SC · JetBrains Mono</span>
+          </article>
+          <article class="capability reveal">
+            <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><path d="M16.5 13v7M13 16.5h7" stroke-linecap="round"/></svg></span>
+            <h3>Родные приложения и ввод</h3>
+            <p>Файлы, терминал, настройки, лаунчер и оболочка используют общий набор компонентов. fcitx5 Pinyin и text-input-v3 проверены на реальном пути.</p>
+            <span class="cap-meta">Файлы · Терминал · Настройки · fcitx5</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust -->
+    <section class="trust" id="trust">
+      <div class="container">
+        <div class="section-head section-head--dark">
           <div>
-            <ol class="timeline">
-              <li>
-                <time datetime="2026-12-11">2026-12-11</time>
-                <div><h3>Крупный текст в настройках экрана и языка</h3><p>Страницы перестраиваются при изменении размера текста. Разрешение, масштаб экрана и язык системы можно выбрать с клавиатуры.</p></div>
-              </li>
-              <li>
-                <time datetime="2026-12-10">2026-12-10</time>
-                <div><h3>Управление панелями и экраном блокировки</h3><p>Меню приложений, быстрые настройки, уведомления, интеллектуальный центр и экран блокировки поддерживают текст 125% и 150%. Улучшились фокус и прокрутка с клавиатуры.</p></div>
-              </li>
-              <li>
-                <time datetime="2026-12-09">2026-12-09</time>
-                <div><h3>Календарь и специальные возможности</h3><p>Отдельное приложение «Календарь» поддерживает повторяющиеся события. Размер текста, высокая контрастность, анимация и прозрачность настраиваются в одном разделе.</p></div>
-              </li>
+            <p class="eyebrow reveal">03 / Разрешения и ИИ</p>
+            <h2 class="section-title reveal"><span>ИИ может помочь.</span><strong>Но не решает за вас.</strong></h2>
+          </div>
+          <p class="section-lead reveal">Естественный язык может стать интерфейсом системы, если каждый шаг виден. Aurora делает планы, согласие и аудит частью интерфейса, а не прячет их глубоко в настройках.</p>
+        </div>
+
+        <div class="trust-grid">
+          <ol class="trust-steps reveal">
+            <li class="trust-step">
+              <span class="trust-num">01</span>
+              <div>
+                <h3>Сначала план</h3>
+                <p>Запрос на естественном языке превращается в проверяемые шаги с пометками о чтении, области записи и последствиях.</p>
+              </div>
+            </li>
+            <li class="trust-step">
+              <span class="trust-num">02</span>
+              <div>
+                <h3>Вы подтверждаете</h3>
+                <p>Запись происходит только внутри пространства приложения. Без одобрения приложение остаётся офлайн или только для чтения.</p>
+              </div>
+            </li>
+            <li class="trust-step">
+              <span class="trust-num">03</span>
+              <div>
+                <h3>Выполнить и записать</h3>
+                <p>Каждое системное действие сохраняет результат. Политики подписаны, поэтому обновление не может их понизить.</p>
+              </div>
+            </li>
+          </ol>
+
+          <figure class="consent reveal" role="img" aria-label="Иллюстрация запроса действия Aurora AI, ожидающего подтверждения перед сортировкой папки «Загрузки»">
+            <div class="consent-ui" aria-hidden="true">
+              <div class="consent-head">
+                <span class="brand-mark brand-mark--sm">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6c.55 4.9 2.7 7.05 7.6 7.6-4.9.55-7.05 2.7-7.6 7.6-.55-4.9-2.7-7.05-7.6-7.6 4.9-.55 7.05-2.7 7.6-7.6Z"/><path d="M19.2 15.9c.22 1.9 1 2.68 2.9 2.9-1.9.22-2.68 1-2.9 2.9-.22-1.9-1-2.68-2.9-2.9 1.9-.22 2.68-1 2.9-2.9Z"/></svg>
+                </span>
+                <div class="consent-head-text">
+                  <span class="consent-title">Aurora AI</span>
+                  <span class="consent-status"><i></i>Ждёт вашего подтверждения</span>
+                </div>
+              </div>
+
+              <div class="consent-req">
+                <span class="consent-label">Запрос</span>
+                <p class="consent-req-title">Разобрать папку «Загрузки»</p>
+                <p class="consent-req-body">Разложить 12 файлов по типам в новую папку внутри «Документов».</p>
+              </div>
+
+              <ul class="consent-list">
+                <li><span class="consent-tag">Чтение</span><span>Проверить 12 файлов в «Загрузках»</span></li>
+                <li><span class="consent-tag">Запись</span><span>Записывать только в App Space</span></li>
+                <li><span class="consent-tag">Перемещение</span><span>Загрузки → Документы / Разобранное</span></li>
+              </ul>
+
+              <p class="consent-note">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5.5 6v5c0 4.2 2.7 7.9 6.5 9.2 3.8-1.3 6.5-5 6.5-9.2V6L12 3.5Z"/><path d="m9.2 11.8 2 2 3.8-3.8"/></svg>
+                <span>Затрагивает только ваш App Space · Каждая запись попадает в журнал аудита</span>
+              </p>
+
+              <div class="consent-actions">
+                <span class="consent-btn">Отмена</span>
+                <span class="consent-btn consent-btn--primary">Разрешить и выполнить</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <ul class="trust-metrics">
+          <li class="trust-metric reveal">
+            <span class="metric-value">App Space</span>
+            <h3>Отдельное пространство приложения</h3>
+            <p>Пространства имён user / PID / IPC / UTS / cgroup, приватный /tmp, без capabilities.</p>
+          </li>
+          <li class="trust-metric reveal">
+            <span class="metric-value">/usr только чтение</span>
+            <h3>Неизменяемый системный образ</h3>
+            <p>Системный раздел доступен только для чтения; приложения не могут менять системные файлы.</p>
+          </li>
+          <li class="trust-metric reveal">
+            <span class="metric-value">Запрет по умолчанию</span>
+            <h3>Сеть и возможности по отдельности</h3>
+            <p>Список запретов seccomp и отфильтрованный D-Bus открывают только порталы XDG и явно объявленные сервисы.</p>
+          </li>
+          <li class="trust-metric reveal">
+            <span class="metric-value">Ed25519</span>
+            <h3>Подписанные политики и образы</h3>
+            <p>Политики и системные образы проверяются по подписи; обновление не может их понизить.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section architecture" id="architecture">
+      <div class="container">
+        <div class="arch-grid">
+          <div class="arch-copy reveal">
+            <p class="eyebrow">04 / Архитектура</p>
+            <h2 class="section-title"><span>От ядра до пикселей —</span><strong>всё под контролем.</strong></h2>
+            <p class="arch-lead">Композитор написан на Rust поверх Smithay; <code>/usr</code> — неизменяемый образ bootc, поэтому системные обновления атомарны и обратимы. Сторонние приложения работают за Flatpak, bubblewrap и порталами XDG.</p>
+            <p class="arch-body">Оболочка, настройки, терминал и файлы — собственные клиенты Wayland, разделяющие движение и отрисовку текста композитора. X11-приложения, как обычно, работают через XWayland.</p>
+            <ul class="chips" aria-label="Stack">
+              <li class="chip">Rust</li>
+              <li class="chip">Smithay</li>
+              <li class="chip">Wayland</li>
+              <li class="chip">GLES</li>
+              <li class="chip">Fedora 44 bootc</li>
+              <li class="chip">Flatpak</li>
+              <li class="chip">bubblewrap</li>
+              <li class="chip">XDG Portals</li>
+              <li class="chip">XWayland</li>
+              <li class="chip">fcitx5</li>
+              <li class="chip">seccomp</li>
+            </ul>
+            <div class="arch-links">
+              <a class="text-link" href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener">
+                <span>Исходный код</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="text-link" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+                <span>Релизы и изменения</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <aside class="stack reveal" aria-label="Уровни системы">
+            <div class="stack-head">
+              <span class="stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 8 4.5-8 4.5-8-4.5L12 4Z"/><path d="m4 12.5 8 4.5 8-4.5"/></svg></span>
+              <span>Уровни системы</span>
+              <span class="stack-tag">Aurora · bootc</span>
+            </div>
+            <ol class="stack-layers">
+              <li class="stack-layer"><span class="layer-index">04</span><span class="layer-tag">Приложения</span><code>Flatpak · XWayland · XDG Portals</code></li>
+              <li class="stack-layer"><span class="layer-index">03</span><span class="layer-tag">Рабочий стол</span><code>aurora-shell · Files · Settings · Terminal · AI</code></li>
+              <li class="stack-layer"><span class="layer-index">02</span><span class="layer-tag">Композитор</span><code>aurora-comp · Smithay · Wayland · GLES</code></li>
+              <li class="stack-layer"><span class="layer-index">01</span><span class="layer-tag">Система</span><code>Fedora 44 bootc · /usr только чтение · подписанный образ</code></li>
             </ol>
-            <a class="text-link" href="https://github.com/whitecostume/aurora-linux/compare/v0.0.2...817d398e636f2fdc6f5b8acd875bad2be9120055">Посмотреть коммиты <span aria-hidden="true">↗</span></a>
-          </div>
-
-          <article class="progress-card">
-            <figure>
-              <img src="../assets/img/display-settings.webp" width="1440" height="900" alt="Настройки экрана Aurora с размером текста 150% и открытым списком разрешений" loading="lazy">
-              <figcaption>Снимок экрана · Настройки экрана · Текст 150%</figcaption>
-            </figure>
-            <div class="progress-next">
-              <h3>Что дальше</h3>
-              <p>Адаптируем остальные страницы настроек и встроенные приложения, а также проверим вывод изображения на физических системах с двумя GPU.</p>
+            <div class="stack-foot">
+              <span><i aria-hidden="true"></i>Атомарные обновления · откат</span>
+              <code>just verify</code>
             </div>
-          </article>
+          </aside>
+        </div>
+
+        <div class="update-flow reveal">
+          <h3>Обновления как транзакция.</h3>
+          <ol class="update-steps">
+            <li class="update-step">
+              <span class="step-num">01</span>
+              <h4>Проверка</h4>
+              <p>Проверить подпись и целостность образа до того, как система его примет.</p>
+            </li>
+            <li class="update-step">
+              <span class="step-num">02</span>
+              <h4>Подготовка</h4>
+              <p>Скачать и подготовить новое развёртывание в фоне, не прерывая сеанс.</p>
+            </li>
+            <li class="update-step">
+              <span class="step-num">03</span>
+              <h4>Переключение или откат</h4>
+              <p>Перезагрузиться в новую версию или при необходимости вернуться к предыдущему развёртыванию.</p>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+    <!-- Download -->
+    <section class="section download" id="download">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <h2 id="gallery-title">Знакомство с рабочим столом</h2>
-            <p>Снимки из рабочей сборки Aurora.</p>
+        <div class="download-panel reveal">
+          <div class="download-bg" aria-hidden="true"></div>
+          <div class="download-copy">
+            <p class="eyebrow">05 / Начать</p>
+            <h2><span>Одна загрузка —</span><strong>и можно спокойно работать.</strong></h2>
+            <p>Aurora пока экспериментальный предпросмотр. Скачайте Live ISO и попробуйте в виртуальной машине или на запасном устройстве; выберите универсальный образ или вариант с драйвером NVIDIA под вашу видеокарту.</p>
+            <div class="download-actions">
+              <a class="btn btn-primary" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2M5 19h14"/></svg>
+                <span>Скачать Live ISO</span>
+              </a>
+              <a class="btn btn-ghost-dark" href="https://github.com/whitecostume/aurora-linux/blob/main/docs/install.md" target="_blank" rel="noopener">
+                <span>Руководство по установке</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <p class="download-note">Экспериментальный предпросмотр · x86-64 · Основной код Apache-2.0</p>
           </div>
-        </div>
-        <div class="gallery" data-tabs>
-          <div class="gallery-tabs" role="tablist" aria-label="Рабочий стол" hidden>
-            <button type="button" id="tab-launcher" role="tab" aria-controls="scene-launcher" aria-selected="true">Единое меню приложений<span aria-hidden="true">↗</span></button>
-            <button type="button" id="tab-quick" role="tab" aria-controls="scene-quick" aria-selected="false" tabindex="-1">Быстрые настройки<span aria-hidden="true">↗</span></button>
-            <button type="button" id="tab-calendar" role="tab" aria-controls="scene-calendar" aria-selected="false" tabindex="-1">Календарь верхней панели<span aria-hidden="true">↗</span></button>
-            <button type="button" id="tab-lock" role="tab" aria-controls="scene-lock" aria-selected="false" tabindex="-1">Экран блокировки<span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="gallery-panels">
-            <figure id="scene-launcher">
-              <img src="../assets/img/studio-launcher.webp" width="1440" height="900" alt="Полноэкранное меню со строкой поиска, недавними элементами и сеткой приложений" loading="lazy">
-              <figcaption><strong>Единое меню приложений</strong> <span>Поиск приложений, файлов и настроек из одного окна.</span></figcaption>
-            </figure>
-            <figure id="scene-quick">
-              <img src="../assets/img/studio-quick.webp" width="1440" height="900" alt="Панель справа с переключателями и ползунками громкости и яркости" loading="lazy">
-              <figcaption><strong>Быстрые настройки</strong> <span>Управляйте подключениями, режимом «Не беспокоить», громкостью и яркостью в одной панели.</span></figcaption>
-            </figure>
-            <figure id="scene-calendar">
-              <img src="../assets/img/studio-calendar.webp" width="1440" height="900" alt="Календарь на месяц и события выбранного дня под верхней панелью" loading="lazy">
-              <figcaption><strong>Календарь верхней панели</strong> <span>Посмотрите расписание через часы или откройте «Календарь», чтобы запланировать повторяющиеся события.</span></figcaption>
-            </figure>
-            <figure id="scene-lock">
-              <img src="../assets/img/studio-lock.webp" width="1440" height="900" alt="Тёмный экран блокировки с часами, полем пароля и управлением воспроизведением" loading="lazy">
-              <figcaption><strong>Экран блокировки</strong> <span>Управляйте поддерживаемыми проигрывателями во время блокировки и разблокируйте сеанс системным паролем.</span></figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="features" aria-labelledby="principles">
-      <div class="container">
-        <div class="section-heading">
-          <h2 id="principles">Как работает Aurora</h2>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <p class="feature-tag">Rust · Smithay · Wayland</p>
-            <h3>Управление с клавиатуры</h3>
-            <p>Док слева и панель рабочих областей сверху дают быстрый доступ к основным функциям. Ищите и переключайтесь между окнами и рабочими областями с клавиатуры.</p>
-          </article>
-          <article class="feature-card" id="security">
-            <p class="feature-tag">Flatpak · XDG Portals</p>
-            <h3>Доступ по запросу</h3>
-            <p>Изолированные приложения запрашивают доступ к файлам и другим возможностям через порталы рабочего стола. Помощник показывает план и просит разрешения перед применением поддерживаемых системных изменений.</p>
-          </article>
-          <article class="feature-card" id="architecture">
-            <p class="feature-tag">Fedora Linux 44 · bootc</p>
-            <h3>Обновления с возможностью отката</h3>
-            <p>Aurora проверяет подписи образов и использует bootc для подготовки обновлений к следующей перезагрузке. При необходимости можно вернуться к предыдущему развёртыванию.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section download-section" id="download" aria-labelledby="download-title">
-      <div class="container">
-        <div class="download-panel">
-          <div>
-            <h2 id="download-title">Попробуйте Aurora Linux</h2>
-            <p>Общедоступный выпуск содержит Live ISO для x86-64. В описании выпуска есть команда загрузки через ORAS и файл контрольных сумм SHA-256.</p>
-          </div>
-          <div class="download-actions">
-            <a class="button button-primary" href="https://github.com/whitecostume/aurora-linux/releases/tag/v0.0.2">Открыть выпуск <span class="version">v0.0.2</span> <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="https://github.com/whitecostume/aurora-linux/blob/main/docs/install.md">Руководство по установке <span aria-hidden="true">↗</span></a>
+          <div class="download-variants">
+            <p class="variants-label">Доступные образы</p>
+            <a class="variant" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+              <strong>Универсальный</strong>
+              <small>Intel · AMD · виртуальные машины · Nouveau</small>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="variant" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+              <strong>NVIDIA открытый</strong>
+              <small>Turing и новее</small>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="variant" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+              <strong>NVIDIA R580</strong>
+              <small>Pascal и серия GTX 10</small>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -219,18 +548,57 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="brand" href="#top">
-        <img src="../assets/img/studio-mark.png" width="26" height="26" alt="">
-        <span>Aurora <span class="brand-suffix">Linux</span></span>
-      </a>
-      <nav aria-label="Навигация в подвале">
-        <a href="https://github.com/whitecostume/aurora-linux/wiki">Wiki</a>
-        <a href="https://github.com/whitecostume/aurora-linux">Код проекта</a>
-        <a href="https://github.com/whitecostume/Aurora_Linux_Web">Код сайта</a>
-      </nav>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Aurora">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6c.55 4.9 2.7 7.05 7.6 7.6-4.9.55-7.05 2.7-7.6 7.6-.55-4.9-2.7-7.05-7.6-7.6 4.9-.55 7.05-2.7 7.6-7.6Z"/><path d="M19.2 15.9c.22 1.9 1 2.68 2.9 2.9-1.9.22-2.68 1-2.9 2.9-.22-1.9-1-2.68-2.9-2.9 1.9-.22 2.68-1 2.9-2.9Z"/></svg>
+            </span>
+            <span class="brand-name">Aurora</span>
+            <span class="brand-sub">Linux</span>
+          </a>
+          <p>Тихий дистрибутив Linux для рабочего стола на Rust и Smithay, построенный на Fedora bootc.</p>
+        </div>
+
+        <nav class="footer-col" aria-label="Продукт">
+          <h3>Продукт</h3>
+          <ul>
+            <li><a href="#design">Дизайн</a></li>
+            <li><a href="#experience">Опыт</a></li>
+            <li><a href="#trust">Безопасность</a></li>
+            <li><a href="#architecture">Архитектура</a></li>
+            <li><a href="#download">Скачать</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Ресурсы">
+          <h3>Ресурсы</h3>
+          <ul>
+            <li><a href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">Релизы и изменения</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux/blob/main/docs/install.md" target="_blank" rel="noopener">Руководство по установке</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener">Исходный код</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux/wiki" target="_blank" rel="noopener">Документация и Wiki</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Проект">
+          <h3>Проект</h3>
+          <ul>
+            <li><a href="https://github.com/whitecostume" target="_blank" rel="noopener">whitecostume</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux/graphs/contributors" target="_blank" rel="noopener">Участники</a></li>
+            <li><a href="https://github.com/whitecostume/Aurora_Linux_Web" target="_blank" rel="noopener">Код сайта</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Aurora contributors · Все права защищены</p>
+        <p>Основной код Apache-2.0 · Статический сайт · размещён на GitHub Pages</p>
+      </div>
     </div>
   </footer>
+
   <script src="../assets/js/main.js" defer></script>
 </body>
 </html>

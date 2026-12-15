@@ -1,21 +1,24 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aurora 极光 Linux｜让桌面回归专注</title>
-  <meta name="description" content="Aurora 是基于 Fedora Linux 44 bootc 的实验性桌面发行版。预览 Aurora Studio 桌面、查看最新开发进度，下载公开的 Live ISO。">
-  <meta name="theme-color" content="#04070a">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Aurora 极光 — 安静、快速的 Linux 桌面</title>
+  <meta name="description" content="Aurora 极光是一个用 Rust 与 Smithay 构建、基于 Fedora 44 bootc 的 Linux 桌面发行版。键盘优先、权限明确、更新可回滚。">
+  <meta name="theme-color" content="#f4f8f6">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://whitecostume.github.io/Aurora_Linux_Web/">
-  <meta property="og:site_name" content="Aurora Linux">
+  <meta property="og:site_name" content="Aurora 极光">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="Aurora 极光 Linux｜让桌面回归专注">
-  <meta property="og:description" content="Aurora 是基于 Fedora Linux 44 bootc 的实验性桌面发行版。预览 Aurora Studio 桌面、查看最新开发进度，下载公开的 Live ISO。">
+  <meta property="og:title" content="Aurora 极光 — 安静、快速的 Linux 桌面">
+  <meta property="og:description" content="Aurora 极光是一个用 Rust 与 Smithay 构建、基于 Fedora 44 bootc 的 Linux 桌面发行版。键盘优先、权限明确、更新可回滚。">
   <meta property="og:image" content="https://whitecostume.github.io/Aurora_Linux_Web/assets/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aurora 极光 — 安静、快速的 Linux 桌面">
+  <meta name="twitter:description" content="Aurora 极光是一个用 Rust 与 Smithay 构建、基于 Fedora 44 bootc 的 Linux 桌面发行版。键盘优先、权限明确、更新可回滚。">
   <meta name="twitter:image" content="https://whitecostume.github.io/Aurora_Linux_Web/assets/img/og.jpg">
   <link rel="canonical" href="https://whitecostume.github.io/Aurora_Linux_Web/">
   <link rel="alternate" hreflang="zh-CN" href="https://whitecostume.github.io/Aurora_Linux_Web/">
@@ -28,190 +31,551 @@
   <link rel="alternate" hreflang="pt-BR" href="https://whitecostume.github.io/Aurora_Linux_Web/pt-BR/">
   <link rel="alternate" hreflang="ru" href="https://whitecostume.github.io/Aurora_Linux_Web/ru/">
   <link rel="alternate" hreflang="x-default" href="https://whitecostume.github.io/Aurora_Linux_Web/">
-  <link rel="icon" type="image/png" href="assets/img/studio-mark.png">
+  <script>
+    (function () {
+      if (window.location.protocol === "file:") return;
+      var KEY = "aurora.lang";
+      var SUPPORTED = ["zh-CN", "en", "ja", "ko", "de", "fr", "es", "pt-BR", "ru"];
+      var stored = null;
+      try { stored = window.localStorage.getItem(KEY); } catch (error) {}
+      function redirectTo(code) {
+        if (code === "zh-CN") return;
+        window.location.replace(code + "/" + window.location.search + window.location.hash);
+      }
+      if (stored && SUPPORTED.indexOf(stored) !== -1) return;
+      function match(tag) {
+        tag = String(tag || "").toLowerCase();
+        if (!tag) return "";
+        if (tag === "zh" || tag.indexOf("zh-") === 0) return "zh-CN";
+        if (tag === "en" || tag.indexOf("en-") === 0) return "en";
+        if (tag === "ja" || tag.indexOf("ja-") === 0) return "ja";
+        if (tag === "ko" || tag.indexOf("ko-") === 0) return "ko";
+        if (tag === "de" || tag.indexOf("de-") === 0) return "de";
+        if (tag === "fr" || tag.indexOf("fr-") === 0) return "fr";
+        if (tag === "es" || tag.indexOf("es-") === 0) return "es";
+        if (tag === "pt" || tag.indexOf("pt-") === 0) return "pt-BR";
+        if (tag === "ru" || tag.indexOf("ru-") === 0) return "ru";
+        return "";
+      }
+      var tags = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+      var detected = "zh-CN";
+      for (var i = 0; i < tags.length; i += 1) {
+        var matched = match(tags[i]);
+        if (matched) { detected = matched; break; }
+      }
+      try { window.localStorage.setItem(KEY, detected); } catch (error) {}
+      redirectTo(detected);
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body id="top">
+<body>
   <a class="skip-link" href="#main">跳到主要内容</a>
 
-  <header class="site-header">
+  <header class="site-header" id="header">
     <div class="container header-inner">
-      <a class="brand" href="#top">
-        <img src="assets/img/studio-mark.png" width="32" height="32" alt="">
-        <span>Aurora <span class="brand-suffix">Linux</span></span>
+      <a class="brand" href="#top" aria-label="Aurora">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6c.55 4.9 2.7 7.05 7.6 7.6-4.9.55-7.05 2.7-7.6 7.6-.55-4.9-2.7-7.05-7.6-7.6 4.9-.55 7.05-2.7 7.6-7.6Z"/><path d="M19.2 15.9c.22 1.9 1 2.68 2.9 2.9-1.9.22-2.68 1-2.9 2.9-.22-1.9-1-2.68-2.9-2.9 1.9-.22 2.68-1 2.9-2.9Z"/></svg>
+        </span>
+        <span class="brand-name">Aurora</span>
+        <span class="brand-sub">Linux</span>
       </a>
-      <nav class="site-nav" aria-label="主导航">
-        <a href="#gallery">桌面界面</a>
-        <a href="#roadmap">开发进度</a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#design">设计</a>
+        <a href="#experience">体验</a>
+        <a href="#trust">安全</a>
+        <a href="#architecture">架构</a>
         <a href="#download">下载</a>
       </nav>
-      <div class="nav-actions">
-        <details class="language">
-          <summary aria-label="选择语言 (简体中文)">ZH <span class="chevron" aria-hidden="true"></span></summary>
-          <ul class="language-list">
-            <li><a href="./" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文</a></li>
-            <li><a href="en/" hreflang="en" lang="en">English</a></li>
-            <li><a href="ja/" hreflang="ja" lang="ja">日本語</a></li>
-            <li><a href="ko/" hreflang="ko" lang="ko">한국어</a></li>
-            <li><a href="de/" hreflang="de" lang="de">Deutsch</a></li>
-            <li><a href="fr/" hreflang="fr" lang="fr">Français</a></li>
-            <li><a href="es/" hreflang="es" lang="es">Español</a></li>
-            <li><a href="pt-BR/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
-            <li><a href="ru/" hreflang="ru" lang="ru">Русский</a></li>
+
+      <div class="header-actions">
+        <div class="lang-switch">
+          <button class="lang-toggle" id="lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="选择语言">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17"/><path d="M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3Z"/></svg>
+            <span id="lang-current">ZH</span>
+            <svg class="lang-caret" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="listbox" aria-label="选择语言" hidden>
+            <li role="none">
+              <a role="option" href="./index.html" hreflang="zh-CN" lang="zh-CN" data-locale="zh-CN" aria-selected="true" class="is-active">
+                <span class="lang-name">简体中文</span>
+                <span class="lang-code">ZH</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="en/index.html" hreflang="en" lang="en" data-locale="en">
+                <span class="lang-name">English</span>
+                <span class="lang-code">EN</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="ja/index.html" hreflang="ja" lang="ja" data-locale="ja">
+                <span class="lang-name">日本語</span>
+                <span class="lang-code">JA</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="ko/index.html" hreflang="ko" lang="ko" data-locale="ko">
+                <span class="lang-name">한국어</span>
+                <span class="lang-code">KO</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="de/index.html" hreflang="de" lang="de" data-locale="de">
+                <span class="lang-name">Deutsch</span>
+                <span class="lang-code">DE</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="fr/index.html" hreflang="fr" lang="fr" data-locale="fr">
+                <span class="lang-name">Français</span>
+                <span class="lang-code">FR</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="es/index.html" hreflang="es" lang="es" data-locale="es">
+                <span class="lang-name">Español</span>
+                <span class="lang-code">ES</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="pt-BR/index.html" hreflang="pt-BR" lang="pt-BR" data-locale="pt-BR">
+                <span class="lang-name">Português (Brasil)</span>
+                <span class="lang-code">PT</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="ru/index.html" hreflang="ru" lang="ru" data-locale="ru">
+                <span class="lang-name">Русский</span>
+                <span class="lang-code">RU</span>
+              </a>
+            </li>
           </ul>
-        </details>
-        <a class="nav-source" href="https://github.com/whitecostume/aurora-linux">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <a class="icon-btn header-github" href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M12 .7A11.3 11.3 0 0 0 .7 12c0 5 3.2 9.2 7.7 10.7.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a10.7 10.7 0 0 1 5.6 0c2.2-1.4 3.1-1.1 3.1-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.7 5.2-5.2 5.5.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.3 11.3 0 0 0 23.3 12 11.3 11.3 0 0 0 12 .7Z"/></svg>
+        </a>
+
+        <a class="btn btn-primary btn-sm header-cta" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+          <span>下载</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="菜单" data-open-label="菜单" data-close-label="关闭菜单">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="主导航" hidden>
+      <a href="#design">设计</a>
+      <a href="#experience">体验</a>
+      <a href="#trust">安全</a>
+      <a href="#architecture">架构</a>
+      <a href="#download">下载</a>
+      <div class="mobile-menu-foot">
+        <a class="btn btn-primary" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">下载 Aurora</a>
+        <a class="btn btn-secondary" href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
   </header>
 
-  <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
       <div class="container">
-        <div class="hero-copy">
-          <p class="product-label">Aurora Studio <span aria-hidden="true"></span> 实验性 Linux 发行版</p>
-          <h1 id="hero-title">让桌面回归专注。</h1>
-          <p class="hero-lead">极光是一个基于 Fedora Linux 44 bootc 的实验性桌面发行版。常用操作从键盘出发，应用权限由你决定，系统更新可以回滚。</p>
-          <div class="actions">
-            <a class="button button-primary" href="#download">下载 <span class="version">v0.0.2</span></a>
-            <a class="button button-secondary" href="#roadmap">查看进度 <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-
-        <div class="desktop-preview" data-tabs>
-          <div class="preview-bar">
-            <span class="preview-label"><span class="monitor-icon" aria-hidden="true"></span>原生桌面预览</span>
-            <div class="theme-tabs" role="tablist" aria-label="桌面预览配色" hidden>
-              <button type="button" id="theme-dark" role="tab" aria-controls="desktop-dark" aria-selected="true">深色</button>
-              <button type="button" id="theme-light" role="tab" aria-controls="desktop-light" aria-selected="false" tabindex="-1">浅色</button>
+        <div class="hero-head">
+          <p class="eyebrow eyebrow--pill reveal"><span class="status-dot" aria-hidden="true"></span><span>实验性预览 · 基于 Fedora Linux 44 bootc</span></p>
+          <h1 class="reveal">
+            <span class="hero-line">安静、快速，</span>
+            <span class="hero-line hero-line--accent">把桌面交给键盘。</span>
+          </h1>
+          <div class="hero-row">
+            <p class="hero-lead reveal">Aurora 极光是一个用 Rust 与 Smithay 构建的 Linux 桌面发行版。清晰的排版、可打断的动效、先征得同意的 AI，以及可回滚的原子更新。</p>
+            <div class="hero-actions reveal">
+              <a class="btn btn-primary" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2M5 19h14"/></svg>
+                <span>下载 Aurora</span>
+              </a>
+              <a class="btn btn-secondary" href="#experience">
+                <span>探索桌面</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
             </div>
           </div>
-          <figure id="desktop-dark">
-            <img src="assets/img/desktop-dark.webp" width="1440" height="900" alt="Aurora 深色桌面，顶部是工作区丝带，左侧是 Dock，工作区中打开了文件管理器和终端" fetchpriority="high">
-          </figure>
-          <figure id="desktop-light" hidden>
-            <img src="assets/img/desktop-light.webp" width="1440" height="900" alt="Aurora 浅色桌面，工作区中打开了文件管理器和终端" loading="lazy">
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="roadmap" aria-labelledby="progress-title">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <h2 id="progress-title">开发进度</h2>
-            <p>最近的工作集中在大字号界面和键盘操作，覆盖桌面面板、锁屏和系统设置。</p>
-          </div>
-          <p class="snapshot"><span class="status-dot" aria-hidden="true"></span>主分支 <time datetime="2026-12-11">2026-12-11</time></p>
+          <ul class="hero-meta reveal">
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>Rust + Smithay 原生合成器</span></li>
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>Wayland · 键盘优先</span></li>
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>签名更新 · 随时回滚</span></li>
+          </ul>
         </div>
 
-        <div class="progress-grid">
-          <div>
-            <ol class="timeline">
-              <li>
-                <time datetime="2026-12-11">2026-12-11</time>
-                <div><h3>显示与语言设置支持大字号</h3><p>两页随字号实时重排。可以用键盘选择分辨率、显示缩放和系统语言。</p></div>
-              </li>
-              <li>
-                <time datetime="2026-12-10">2026-12-10</time>
-                <div><h3>桌面面板与锁屏支持键盘操作</h3><p>启动器、快捷设置、通知中心、智能中心和锁屏支持 125% 与 150% 字号，并完善了键盘焦点与滚动。</p></div>
-              </li>
-              <li>
-                <time datetime="2026-12-09">2026-12-09</time>
-                <div><h3>独立日历与无障碍设置</h3><p>新增支持重复日程的独立日历，以及集中管理字号、高对比度、动效和透明度的无障碍设置。</p></div>
-              </li>
-            </ol>
-            <a class="text-link" href="https://github.com/whitecostume/aurora-linux/compare/v0.0.2...817d398e636f2fdc6f5b8acd875bad2be9120055">查看开发提交 <span aria-hidden="true">↗</span></a>
-          </div>
-
-          <article class="progress-card">
-            <figure>
-              <img src="assets/img/display-settings.webp" width="1440" height="900" alt="Aurora 的显示设置以 150% 字号显示，分辨率菜单已展开" loading="lazy">
-              <figcaption>原生截图 · 显示设置 · 150% 字号</figcaption>
-            </figure>
-            <div class="progress-next">
-              <h3>接下来</h3>
-              <p>继续覆盖其余设置页和第一方应用，并在物理双显卡设备上验证显示输出。</p>
+        <div class="stage reveal" id="stage" data-theme="dark">
+          <div class="stage-bar">
+            <div class="stage-id">
+              <span class="stage-live" aria-hidden="true"></span>
+              <span class="stage-name">Aurora 桌面</span>
+              <span class="stage-dim">1440 × 900</span>
             </div>
-          </article>
+            <div class="theme-switch" role="group" aria-label="切换桌面预览主题">
+              <button class="theme-btn is-active" type="button" data-theme="dark" aria-pressed="true">深色</button>
+              <button class="theme-btn" type="button" data-theme="light" aria-pressed="false">浅色</button>
+            </div>
+          </div>
+          <div class="stage-screen">
+            <img id="hero-shot" src="assets/img/desktop-dark-1440.webp"
+              srcset="assets/img/desktop-dark-960.webp 960w, assets/img/desktop-dark-1440.webp 1440w"
+              sizes="(max-width: 640px) calc(100vw - 44px), (max-width: 1280px) calc(100vw - 72px), 1170px"
+              width="1440" height="900" alt="Aurora 深色桌面设计稿，显示左侧 Dock、文件管理器与终端" fetchpriority="high" decoding="async"
+              data-dark-src="assets/img/desktop-dark-1440.webp"
+              data-dark-srcset="assets/img/desktop-dark-960.webp 960w, assets/img/desktop-dark-1440.webp 1440w"
+              data-light-src="assets/img/desktop-light-1440.webp"
+              data-light-srcset="assets/img/desktop-light-960.webp 960w, assets/img/desktop-light-1440.webp 1440w"
+              data-dark-alt="Aurora 深色桌面设计稿，显示左侧 Dock、文件管理器与终端" data-light-alt="Aurora 浅色桌面设计稿，显示左侧 Dock、文件管理器与终端">
+          </div>
         </div>
+        <p class="stage-note reveal">Aurora Studio 设计稿 · 1440 × 900</p>
       </div>
     </section>
 
-    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+    <!-- Design principles -->
+    <section class="section design" id="design">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-head">
           <div>
-            <h2 id="gallery-title">看看 Aurora 桌面</h2>
-            <p>以下截图来自正在开发的 Aurora。</p>
+            <p class="eyebrow reveal">01 / 设计立场</p>
+            <h2 class="section-title reveal"><span>少一点干扰，</span><strong>多一点掌控。</strong></h2>
           </div>
+          <p class="section-lead reveal">易操作优先，其次才是漂亮。Aurora 把桌面最基础的体验做到可测量、可回归：清晰的入口、安静的视觉、可被打断的动效。</p>
         </div>
-        <div class="gallery" data-tabs>
-          <div class="gallery-tabs" role="tablist" aria-label="桌面界面" hidden>
-            <button type="button" id="tab-launcher" role="tab" aria-controls="scene-launcher" aria-selected="true">统一启动器<span aria-hidden="true">↗</span></button>
-            <button type="button" id="tab-quick" role="tab" aria-controls="scene-quick" aria-selected="false" tabindex="-1">快捷设置<span aria-hidden="true">↗</span></button>
-            <button type="button" id="tab-calendar" role="tab" aria-controls="scene-calendar" aria-selected="false" tabindex="-1">顶栏日历<span aria-hidden="true">↗</span></button>
-            <button type="button" id="tab-lock" role="tab" aria-controls="scene-lock" aria-selected="false" tabindex="-1">锁屏<span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="gallery-panels">
-            <figure id="scene-launcher">
-              <img src="assets/img/studio-launcher.webp" width="1440" height="900" alt="全屏启动器包含搜索框、最近使用和应用网格" loading="lazy">
-              <figcaption><strong>统一启动器</strong> <span>在一个入口搜索应用、文件和设置。</span></figcaption>
-            </figure>
-            <figure id="scene-quick">
-              <img src="assets/img/studio-quick.webp" width="1440" height="900" alt="桌面右侧的抽屉包含快捷开关、音量和亮度滑块" loading="lazy">
-              <figcaption><strong>快捷设置</strong> <span>在一个面板切换连接与勿扰，调节音量和亮度。</span></figcaption>
-            </figure>
-            <figure id="scene-calendar">
-              <img src="assets/img/studio-calendar.webp" width="1440" height="900" alt="顶部丝带下的日历弹层显示月历和当天日程" loading="lazy">
-              <figcaption><strong>顶栏日历</strong> <span>从时钟查看日程，也能打开独立日历安排重复事件。</span></figcaption>
-            </figure>
-            <figure id="scene-lock">
-              <img src="assets/img/studio-lock.webp" width="1440" height="900" alt="深色锁屏显示时钟、密码框和媒体卡片" loading="lazy">
-              <figcaption><strong>锁屏</strong> <span>锁定会话后仍可操控支持的媒体，使用系统密码解锁。</span></figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="features" aria-labelledby="principles">
-      <div class="container">
-        <div class="section-heading">
-          <h2 id="principles">桌面如何运作</h2>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <p class="feature-tag">Rust · Smithay · Wayland</p>
-            <h3>从键盘开始</h3>
-            <p>左侧 Dock 与顶部工作区丝带让常用入口始终可见。可以用键盘打开搜索、切换窗口或工作区。</p>
+        <div class="principles-grid">
+          <article class="principle reveal">
+            <span class="principle-num">01</span>
+            <h3>安静，但不隐身</h3>
+            <p>墨色不是纯黑，薄荷只出现在焦点、进度与可操作项。细描边、克制的阴影与低对比玻璃，让内容自己建立层级。</p>
           </article>
-          <article class="feature-card" id="security">
-            <p class="feature-tag">Flatpak · XDG Portals</p>
-            <h3>按需授权</h3>
-            <p>隔离应用通过桌面门户请求访问文件等能力。助手会在执行支持的系统变更前展示计划并请求批准。</p>
+          <article class="principle reveal">
+            <span class="principle-num">02</span>
+            <h3>键盘是第一条路径</h3>
+            <p>启动器、窗口概览、工作区和系统面板都有直达快捷键。鼠标路径始终存在，键盘路径更快。</p>
           </article>
-          <article class="feature-card" id="architecture">
-            <p class="feature-tag">Fedora Linux 44 · bootc</p>
+          <article class="principle reveal">
+            <span class="principle-num">03</span>
+            <h3>先请求，再执行</h3>
+            <p>Aurora AI 只会提出受支持的操作计划。写入前展示范围与影响，由你确认，并记录每一步结果。</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">04</span>
             <h3>更新可以回滚</h3>
-            <p>Aurora 验证系统镜像签名，由 bootc 准备更新并在重启时切换。需要时可以回到上一部署。</p>
+            <p>系统镜像只读并通过签名校验；更新在后台暂存，重启时切换，也能回到上一个部署。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section download-section" id="download" aria-labelledby="download-title">
+    <!-- Experience -->
+    <section class="section section--white experience" id="experience">
       <div class="container">
-        <div class="download-panel">
+        <div class="section-head">
           <div>
-            <h2 id="download-title">试用极光 Linux</h2>
-            <p>公开版本提供 x86-64 Live ISO。发行说明包含 ORAS 下载命令和 SHA-256 校验文件。</p>
+            <p class="eyebrow reveal">02 / 桌面体验</p>
+            <h2 class="section-title reveal"><span>一个桌面，</span><strong>一整套安静的工具。</strong></h2>
           </div>
-          <div class="download-actions">
-            <a class="button button-primary" href="https://github.com/whitecostume/aurora-linux/releases/tag/v0.0.2">打开发行页 <span class="version">v0.0.2</span> <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="https://github.com/whitecostume/aurora-linux/blob/main/docs/install.zh-CN.md">安装指南 <span aria-hidden="true">↗</span></a>
+          <p class="section-lead reveal">窗口、面板、搜索和应用共享同一套排版、动效与权限模型。不是外挂拼装，而是从系统里原生生长。</p>
+        </div>
+
+        <div class="showcase reveal">
+          <div class="showcase-tabs" role="tablist" aria-label="选择界面预览">
+            <button class="showcase-tab is-active" type="button" role="tab" id="tab-launcher" aria-controls="showcase-panel" aria-selected="true" tabindex="0"
+              data-image="assets/img/launcher-1440.webp"
+              data-srcset="assets/img/launcher-960.webp 960w, assets/img/launcher-1440.webp 1440w"
+              data-title="从一次搜索开始。" data-desc="按下一个键，搜索应用、文件和设置；没有匹配时，把问题直接交给 Aurora AI。" data-alt="Aurora 启动器设计稿，全屏应用网格与统一搜索框">
+              <span class="tab-index">01</span><span class="tab-label">启动器</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-smart" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="assets/img/smart-centre-1440.webp"
+              data-srcset="assets/img/smart-centre-960.webp 960w, assets/img/smart-centre-1440.webp 1440w"
+              data-title="AI、通知与快捷设置，在同一个抽屉里。" data-desc="调整音量、连接网络或查看 AI 完成的操作。需要写入系统时，先展示计划并等待确认。" data-alt="Aurora 智能中心设计稿，包含 AI、通知与快捷设置三个标签页">
+              <span class="tab-index">02</span><span class="tab-label">智能中心</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-overview" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="assets/img/overview-1440.webp"
+              data-srcset="assets/img/overview-960.webp 960w, assets/img/overview-1440.webp 1440w"
+              data-title="所有窗口，一眼看清。" data-desc="四个工作区并排呈现，拖拽即可把窗口分配到别处，点击立即切换。" data-alt="Aurora 窗口概览设计稿，四个工作区并排显示">
+              <span class="tab-index">03</span><span class="tab-label">窗口概览</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-lock" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="assets/img/lock-1440.webp"
+              data-srcset="assets/img/lock-960.webp 960w, assets/img/lock-1440.webp 1440w"
+              data-title="锁屏之后，不留痕迹。" data-desc="锁定请求到达后只渲染锁屏表面。PAM 验证通过后恢复会话，任何窗口像素都不会残留。" data-alt="Aurora 锁屏设计稿，大时钟、用户卡片与媒体控制">
+              <span class="tab-index">04</span><span class="tab-label">锁屏</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-settings" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="assets/img/settings-light-1440.webp"
+              data-srcset="assets/img/settings-light-960.webp 960w, assets/img/settings-light-1440.webp 1440w"
+              data-title="主题与细节，即时生效。" data-desc="深浅主题、四种强调色、减少动效与透明度，切换后立即应用到桌面、启动器和第一方应用。" data-alt="Aurora 设置设计稿，浅色主题的外观页面">
+              <span class="tab-index">05</span><span class="tab-label">设置</span>
+            </button>
+          </div>
+
+          <figure class="showcase-figure" id="showcase-panel" role="tabpanel" aria-labelledby="tab-launcher" tabindex="0">
+            <div class="showcase-frame">
+              <img id="showcase-image" src="assets/img/launcher-1440.webp"
+                srcset="assets/img/launcher-960.webp 960w, assets/img/launcher-1440.webp 1440w"
+                sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) calc(100vw - 48px), 1200px"
+                width="1440" height="900" alt="Aurora 启动器设计稿，全屏应用网格与统一搜索框" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="showcase-caption">
+              <div class="showcase-copy">
+                <h3 id="showcase-title">从一次搜索开始。</h3>
+                <p id="showcase-desc">按下一个键，搜索应用、文件和设置；没有匹配时，把问题直接交给 Aurora AI。</p>
+              </div>
+              <span class="shot-note">Aurora Studio 设计稿 · 1440 × 900</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="capabilities">
+          <article class="capability reveal">
+            <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></span>
+            <h3>可打断的动效</h3>
+            <p>窗口、面板与工作区共享同一套弹簧时间模型。新的操作随时接管；减少动效时只保留必要的透明度变化。</p>
+            <span class="cap-meta">SNAPPY 420 / 30 · GENTLE 220 / 26</span>
+          </article>
+          <article class="capability reveal">
+            <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M12 6v12M8.5 18h7"/><path d="M4 20h16" opacity=".35"/></svg></span>
+            <h3>为阅读而生的排版</h3>
+            <p>Inter、Noto Sans SC 与 JetBrains Mono，明确的基线、行高与等宽单元格；排版由黄金图像测试锁定。</p>
+            <span class="cap-meta">Inter · Noto Sans SC · JetBrains Mono</span>
+          </article>
+          <article class="capability reveal">
+            <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><path d="M16.5 13v7M13 16.5h7" stroke-linecap="round"/></svg></span>
+            <h3>原生应用与输入法</h3>
+            <p>文件、终端、设置、启动器与桌面 Shell 使用同一套组件；fcitx5 拼音与 text-input-v3 已在真实路径上验证。</p>
+            <span class="cap-meta">Files · Terminal · Settings · fcitx5</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust -->
+    <section class="trust" id="trust">
+      <div class="container">
+        <div class="section-head section-head--dark">
+          <div>
+            <p class="eyebrow reveal">03 / 权限与 AI</p>
+            <h2 class="section-title reveal"><span>AI 能帮你做事，</span><strong>但不能擅自做主。</strong></h2>
+          </div>
+          <p class="section-lead reveal">自然语言可以成为系统入口，前提是每一步都透明。Aurora 把计划、授权与审计做成界面的一部分，而不是藏在设置深处。</p>
+        </div>
+
+        <div class="trust-grid">
+          <ol class="trust-steps reveal">
+            <li class="trust-step">
+              <span class="trust-num">01</span>
+              <div>
+                <h3>先看计划</h3>
+                <p>把自然语言请求转换成可审阅的步骤，标明只读、写入范围与影响。</p>
+              </div>
+            </li>
+            <li class="trust-step">
+              <span class="trust-num">02</span>
+              <div>
+                <h3>由你确认</h3>
+                <p>写入只发生在应用自己的空间。未获批准，应用保持离线或只读。</p>
+              </div>
+            </li>
+            <li class="trust-step">
+              <span class="trust-num">03</span>
+              <div>
+                <h3>执行并留痕</h3>
+                <p>每一步系统操作都记录结果，随时可以回看；权限清单带签名，升级无法被降级。</p>
+              </div>
+            </li>
+          </ol>
+
+          <figure class="consent reveal" role="img" aria-label="Aurora AI 操作授权示意：整理下载文件夹前等待用户确认">
+            <div class="consent-ui" aria-hidden="true">
+              <div class="consent-head">
+                <span class="brand-mark brand-mark--sm">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6c.55 4.9 2.7 7.05 7.6 7.6-4.9.55-7.05 2.7-7.6 7.6-.55-4.9-2.7-7.05-7.6-7.6 4.9-.55 7.05-2.7 7.6-7.6Z"/><path d="M19.2 15.9c.22 1.9 1 2.68 2.9 2.9-1.9.22-2.68 1-2.9 2.9-.22-1.9-1-2.68-2.9-2.9 1.9-.22 2.68-1 2.9-2.9Z"/></svg>
+                </span>
+                <div class="consent-head-text">
+                  <span class="consent-title">Aurora AI</span>
+                  <span class="consent-status"><i></i>等待你的确认</span>
+                </div>
+              </div>
+
+              <div class="consent-req">
+                <span class="consent-label">请求</span>
+                <p class="consent-req-title">整理「下载」文件夹</p>
+                <p class="consent-req-body">把 12 个文件按类型整理到「文稿」中的新文件夹。</p>
+              </div>
+
+              <ul class="consent-list">
+                <li><span class="consent-tag">只读</span><span>扫描「下载」中的 12 个文件</span></li>
+                <li><span class="consent-tag">写入</span><span>仅写入 App Space</span></li>
+                <li><span class="consent-tag">移动</span><span>下载 → 文稿 / 整理</span></li>
+              </ul>
+
+              <p class="consent-note">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5.5 6v5c0 4.2 2.7 7.9 6.5 9.2 3.8-1.3 6.5-5 6.5-9.2V6L12 3.5Z"/><path d="m9.2 11.8 2 2 3.8-3.8"/></svg>
+                <span>只会影响你的 App Space · 每一步写入审计日志</span>
+              </p>
+
+              <div class="consent-actions">
+                <span class="consent-btn">取消</span>
+                <span class="consent-btn consent-btn--primary">允许并执行</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <ul class="trust-metrics">
+          <li class="trust-metric reveal">
+            <span class="metric-value">App Space</span>
+            <h3>独立应用空间</h3>
+            <p>user / PID / IPC / UTS / cgroup 命名空间，私有 /tmp，无 capabilities。</p>
+          </li>
+          <li class="trust-metric reveal">
+            <span class="metric-value">/usr 只读</span>
+            <h3>不可变系统镜像</h3>
+            <p>系统分区只读，应用无法修改系统文件。</p>
+          </li>
+          <li class="trust-metric reveal">
+            <span class="metric-value">默认拒绝</span>
+            <h3>网络与能力逐项授权</h3>
+            <p>seccomp 拒绝列表与过滤后的 D-Bus，仅暴露 XDG portal 与显式声明的服务。</p>
+          </li>
+          <li class="trust-metric reveal">
+            <span class="metric-value">Ed25519</span>
+            <h3>策略与镜像签名</h3>
+            <p>策略清单与系统镜像带签名校验，升级无法被降级。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section architecture" id="architecture">
+      <div class="container">
+        <div class="arch-grid">
+          <div class="arch-copy reveal">
+            <p class="eyebrow">04 / 架构</p>
+            <h2 class="section-title"><span>从内核到像素，</span><strong>全部可控。</strong></h2>
+            <p class="arch-lead">合成器基于 Smithay，用 Rust 编写；<code>/usr</code> 是不可变的 bootc 镜像，系统更新原子交付、可回滚。第三方应用运行在 Flatpak、bubblewrap 与 XDG portal 之后。</p>
+            <p class="arch-body">Shell、设置、终端与文件管理器都是第一方 Wayland 客户端，与合成器共享同一套动效和文字渲染。X11 应用通过 XWayland 照常合成。</p>
+            <ul class="chips" aria-label="Stack">
+              <li class="chip">Rust</li>
+              <li class="chip">Smithay</li>
+              <li class="chip">Wayland</li>
+              <li class="chip">GLES</li>
+              <li class="chip">Fedora 44 bootc</li>
+              <li class="chip">Flatpak</li>
+              <li class="chip">bubblewrap</li>
+              <li class="chip">XDG Portals</li>
+              <li class="chip">XWayland</li>
+              <li class="chip">fcitx5</li>
+              <li class="chip">seccomp</li>
+            </ul>
+            <div class="arch-links">
+              <a class="text-link" href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener">
+                <span>查看源代码</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="text-link" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+                <span>发行版与更新日志</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <aside class="stack reveal" aria-label="系统分层">
+            <div class="stack-head">
+              <span class="stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 8 4.5-8 4.5-8-4.5L12 4Z"/><path d="m4 12.5 8 4.5 8-4.5"/></svg></span>
+              <span>系统分层</span>
+              <span class="stack-tag">Aurora · bootc</span>
+            </div>
+            <ol class="stack-layers">
+              <li class="stack-layer"><span class="layer-index">04</span><span class="layer-tag">应用</span><code>Flatpak · XWayland · XDG Portals</code></li>
+              <li class="stack-layer"><span class="layer-index">03</span><span class="layer-tag">桌面</span><code>aurora-shell · Files · Settings · Terminal · AI</code></li>
+              <li class="stack-layer"><span class="layer-index">02</span><span class="layer-tag">合成</span><code>aurora-comp · Smithay · Wayland · GLES</code></li>
+              <li class="stack-layer"><span class="layer-index">01</span><span class="layer-tag">系统</span><code>Fedora 44 bootc · 只读 /usr · 签名镜像</code></li>
+            </ol>
+            <div class="stack-foot">
+              <span><i aria-hidden="true"></i>原子更新 · 可回滚</span>
+              <code>just verify</code>
+            </div>
+          </aside>
+        </div>
+
+        <div class="update-flow reveal">
+          <h3>更新，像提交事务一样。</h3>
+          <ol class="update-steps">
+            <li class="update-step">
+              <span class="step-num">01</span>
+              <h4>验证</h4>
+              <p>校验镜像签名与完整性，再交给系统。</p>
+            </li>
+            <li class="update-step">
+              <span class="step-num">02</span>
+              <h4>暂存</h4>
+              <p>在后台下载并准备新部署，不打断当前会话。</p>
+            </li>
+            <li class="update-step">
+              <span class="step-num">03</span>
+              <h4>切换或回滚</h4>
+              <p>重启进入新版本；需要时回到上一个部署。</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section download" id="download">
+      <div class="container">
+        <div class="download-panel reveal">
+          <div class="download-bg" aria-hidden="true"></div>
+          <div class="download-copy">
+            <p class="eyebrow">05 / 开始使用</p>
+            <h2><span>从一次启动，</span><strong>开始安静地工作。</strong></h2>
+            <p>Aurora 目前是实验性预览。下载 Live ISO，在虚拟机或备用设备上体验；按显卡选择通用版或 NVIDIA 驱动镜像。</p>
+            <div class="download-actions">
+              <a class="btn btn-primary" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2M5 19h14"/></svg>
+                <span>下载 Live ISO</span>
+              </a>
+              <a class="btn btn-ghost-dark" href="https://github.com/whitecostume/aurora-linux/blob/main/docs/install.zh-CN.md" target="_blank" rel="noopener">
+                <span>阅读安装指南</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <p class="download-note">实验性预览 · x86-64 · 核心代码 Apache-2.0</p>
+          </div>
+
+          <div class="download-variants">
+            <p class="variants-label">可用镜像</p>
+            <a class="variant" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+              <strong>通用版</strong>
+              <small>Intel · AMD · 虚拟机 · Nouveau</small>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="variant" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+              <strong>NVIDIA 开源</strong>
+              <small>Turing 及更新架构</small>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="variant" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+              <strong>NVIDIA R580</strong>
+              <small>Pascal 及 GTX 10 系列</small>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -219,18 +583,57 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="brand" href="#top">
-        <img src="assets/img/studio-mark.png" width="26" height="26" alt="">
-        <span>Aurora <span class="brand-suffix">Linux</span></span>
-      </a>
-      <nav aria-label="页脚导航">
-        <a href="https://github.com/whitecostume/aurora-linux/wiki">Wiki</a>
-        <a href="https://github.com/whitecostume/aurora-linux">项目源码</a>
-        <a href="https://github.com/whitecostume/Aurora_Linux_Web">网站源码</a>
-      </nav>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Aurora">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6c.55 4.9 2.7 7.05 7.6 7.6-4.9.55-7.05 2.7-7.6 7.6-.55-4.9-2.7-7.05-7.6-7.6 4.9-.55 7.05-2.7 7.6-7.6Z"/><path d="M19.2 15.9c.22 1.9 1 2.68 2.9 2.9-1.9.22-2.68 1-2.9 2.9-.22-1.9-1-2.68-2.9-2.9 1.9-.22 2.68-1 2.9-2.9Z"/></svg>
+            </span>
+            <span class="brand-name">Aurora</span>
+            <span class="brand-sub">Linux</span>
+          </a>
+          <p>一个用 Rust 与 Smithay 构建、基于 Fedora bootc 的安静 Linux 桌面发行版。</p>
+        </div>
+
+        <nav class="footer-col" aria-label="产品">
+          <h3>产品</h3>
+          <ul>
+            <li><a href="#design">设计</a></li>
+            <li><a href="#experience">体验</a></li>
+            <li><a href="#trust">安全</a></li>
+            <li><a href="#architecture">架构</a></li>
+            <li><a href="#download">下载</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="资源">
+          <h3>资源</h3>
+          <ul>
+            <li><a href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">下载与更新日志</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux/blob/main/docs/install.zh-CN.md" target="_blank" rel="noopener">安装指南</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener">源代码</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux/wiki" target="_blank" rel="noopener">文档与 Wiki</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="项目">
+          <h3>项目</h3>
+          <ul>
+            <li><a href="https://github.com/whitecostume" target="_blank" rel="noopener">whitecostume</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux/graphs/contributors" target="_blank" rel="noopener">贡献者</a></li>
+            <li><a href="https://github.com/whitecostume/Aurora_Linux_Web" target="_blank" rel="noopener">网站源码</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Aurora contributors · 保留所有权利</p>
+        <p>核心代码 Apache-2.0 · 静态站点 · 托管于 GitHub Pages</p>
+      </div>
     </div>
   </footer>
+
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>

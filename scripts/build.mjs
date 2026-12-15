@@ -9,6 +9,7 @@
  * No dependencies. Run with: node scripts/build.mjs
  */
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -17,11 +18,7 @@ const I18N_DIR = join(root, "src", "i18n");
 const TEMPLATE = join(root, "src", "template.html");
 
 const SITE = "https://whitecostume.github.io/Aurora_Linux_Web/";
-const PROJECT = "https://github.com/whitecostume/aurora-linux";
 const DEFAULT_LOCALE = "zh-CN";
-const RELEASE_VERSION = "v0.0.2";
-const DEV_DATE = "2026-12-11";
-const DEV_COMMIT = "817d398e636f2fdc6f5b8acd875bad2be9120055";
 
 /** Display order of the language menu. */
 const ORDER = ["zh-CN", "en", "ja", "ko", "de", "fr", "es", "pt-BR", "ru"];
@@ -109,42 +106,100 @@ function langOptions(current, locales) {
   return locales
     .map(([locale, data]) => {
       const active = locale === current;
-      const href = (active ? "./" : `${base}${localePath(locale)}`) || "./";
+      // Explicit index.html keeps language switching working when the built
+      // pages are opened directly from disk (file://), where directory links
+      // like "en/" would show a file listing instead of the page.
+      const href = active ? "./index.html" : `${base}${localePath(locale)}index.html`;
       return [
-        `            <li><a href="${href}" hreflang="${escapeHtml(data.meta.htmlLang)}" lang="${escapeHtml(data.meta.htmlLang)}"${active ? ' aria-current="page"' : ""}>${escapeHtml(data.meta.nativeName)}</a></li>`,
+        `            <li role="none">`,
+        `              <a role="option" href="${href}" hreflang="${escapeHtml(data.meta.htmlLang)}" lang="${escapeHtml(data.meta.htmlLang)}" data-locale="${escapeHtml(locale)}"${active ? ' aria-selected="true" class="is-active"' : ""}>`,
+        `                <span class="lang-name">${escapeHtml(data.meta.nativeName)}</span>`,
+        `                <span class="lang-code">${escapeHtml(data.meta.short)}</span>`,
+        `              </a>`,
+        `            </li>`,
       ].join("\n");
     })
     .join("\n");
+}
+
+/**
+ * First-visit language routing, emitted on the default-locale root page only.
+ *
+ * - A valid `aurora.lang` preference suppresses automatic detection, so a
+ *   manual switch (saved by main.js) is never overridden by the system locale.
+ * - With no preference, navigator.languages picks a supported locale, which
+ *   is stored before redirecting non-zh-CN visitors to their locale page.
+ * - Only index.html runs this, so localized pages can never redirect-loop.
+ * - Skipped for file:// previews: local files have unreliable localStorage
+ *   scoping and manual language links already work directly.
+ */
+function langRedirect(locale) {
+  if (locale !== DEFAULT_LOCALE) return "";
+  return [
+    `  <script>`,
+    `    (function () {`,
+    `      if (window.location.protocol === "file:") return;`,
+    `      var KEY = "aurora.lang";`,
+    `      var SUPPORTED = ["zh-CN", "en", "ja", "ko", "de", "fr", "es", "pt-BR", "ru"];`,
+    `      var stored = null;`,
+    `      try { stored = window.localStorage.getItem(KEY); } catch (error) {}`,
+    `      function redirectTo(code) {`,
+    `        if (code === "zh-CN") return;`,
+    `        window.location.replace(code + "/" + window.location.search + window.location.hash);`,
+    `      }`,
+    `      if (stored && SUPPORTED.indexOf(stored) !== -1) return;`,
+    `      function match(tag) {`,
+    `        tag = String(tag || "").toLowerCase();`,
+    `        if (!tag) return "";`,
+    `        if (tag === "zh" || tag.indexOf("zh-") === 0) return "zh-CN";`,
+    `        if (tag === "en" || tag.indexOf("en-") === 0) return "en";`,
+    `        if (tag === "ja" || tag.indexOf("ja-") === 0) return "ja";`,
+    `        if (tag === "ko" || tag.indexOf("ko-") === 0) return "ko";`,
+    `        if (tag === "de" || tag.indexOf("de-") === 0) return "de";`,
+    `        if (tag === "fr" || tag.indexOf("fr-") === 0) return "fr";`,
+    `        if (tag === "es" || tag.indexOf("es-") === 0) return "es";`,
+    `        if (tag === "pt" || tag.indexOf("pt-") === 0) return "pt-BR";`,
+    `        if (tag === "ru" || tag.indexOf("ru-") === 0) return "ru";`,
+    `        return "";`,
+    `      }`,
+    `      var tags = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];`,
+    `      var detected = "zh-CN";`,
+    `      for (var i = 0; i < tags.length; i += 1) {`,
+    `        var matched = match(tags[i]);`,
+    `        if (matched) { detected = matched; break; }`,
+    `      }`,
+    `      try { window.localStorage.setItem(KEY, detected); } catch (error) {}`,
+    `      redirectTo(detected);`,
+    `    })();`,
+    `  </script>`,
+  ].join("\n");
 }
 
 function renderPage(locale, data, template, locales) {
   const depth = localePath(locale).split("/").filter(Boolean).length;
   const base = depth ? "../".repeat(depth) : "";
 
+  const installGuide = locale === "zh-CN" ? "docs/install.zh-CN.md" : "docs/install.md";
   const values = {
     ...data.strings,
     htmlLang: data.meta.htmlLang,
     ogLocale: data.meta.ogLocale,
-    nativeName: data.meta.nativeName,
     short: data.meta.short,
     title: data.meta.title,
     description: data.meta.description,
     canonical: localeUrl(locale),
-    releaseVersion: RELEASE_VERSION,
-    releaseUrl: `${PROJECT}/releases/tag/${RELEASE_VERSION}`,
-    devDate: DEV_DATE,
-    developmentUrl: `${PROJECT}/compare/${RELEASE_VERSION}...${DEV_COMMIT}`,
-    installUrl: `${PROJECT}/blob/main/docs/install${locale === DEFAULT_LOCALE ? ".zh-CN" : ""}.md`,
+    installUrl: `https://github.com/whitecostume/aurora-linux/blob/main/${installGuide}`,
     base,
     HREFLANG: hreflangBlock(locales),
     LANG_OPTIONS: langOptions(locale, locales),
+    LANG_REDIRECT: langRedirect(locale),
   };
 
   const used = new Set();
 
   // Markup blocks generated by this script, not localized strings, so they are
   // inserted verbatim instead of passing through the text escaper.
-  const RAW = new Set(["HREFLANG", "LANG_OPTIONS"]);
+  const RAW = new Set(["HREFLANG", "LANG_OPTIONS", "LANG_REDIRECT"]);
 
   const html = template.replace(/\{\{([a-zA-Z0-9._]+)\}\}/g, (_, key) => {
     if (!(key in values)) throw new Error(`${locale}: template placeholder {{${key}}} has no value`);
@@ -152,7 +207,13 @@ function renderPage(locale, data, template, locales) {
 
     if (RAW.has(key)) return values[key];
 
-    return escapeHtml(values[key]);
+    let out = escapeHtml(values[key]);
+    // The architecture copy carries a {code} anchor for the /usr token. Escape
+    // the text first, then inject the only piece of markup the data may request.
+    if (key === "arch.lead") {
+      out = out.replace("{code}", "<code>/usr</code>");
+    }
+    return out;
   });
 
   if (html.includes("{{")) {

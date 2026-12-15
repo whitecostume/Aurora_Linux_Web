@@ -1,21 +1,24 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aurora Linux｜集中できるデスクトップ</title>
-  <meta name="description" content="Aurora は Fedora Linux 44 bootc ベースの実験的な Linux デスクトップです。Studio の画面や開発状況を確認し、公開 Live ISO を試せます。">
-  <meta name="theme-color" content="#04070a">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Aurora — 静かで速い Linux デスクトップ</title>
+  <meta name="description" content="Aurora は Rust と Smithay で作られ、Fedora 44 bootc をベースにした Linux デスクトップディストリビューション。キーボード優先、明確な権限、ロールバックできる更新。">
+  <meta name="theme-color" content="#f4f8f6">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://whitecostume.github.io/Aurora_Linux_Web/ja/">
-  <meta property="og:site_name" content="Aurora Linux">
+  <meta property="og:site_name" content="Aurora 极光">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="Aurora Linux｜集中できるデスクトップ">
-  <meta property="og:description" content="Aurora は Fedora Linux 44 bootc ベースの実験的な Linux デスクトップです。Studio の画面や開発状況を確認し、公開 Live ISO を試せます。">
+  <meta property="og:title" content="Aurora — 静かで速い Linux デスクトップ">
+  <meta property="og:description" content="Aurora は Rust と Smithay で作られ、Fedora 44 bootc をベースにした Linux デスクトップディストリビューション。キーボード優先、明確な権限、ロールバックできる更新。">
   <meta property="og:image" content="https://whitecostume.github.io/Aurora_Linux_Web/assets/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aurora — 静かで速い Linux デスクトップ">
+  <meta name="twitter:description" content="Aurora は Rust と Smithay で作られ、Fedora 44 bootc をベースにした Linux デスクトップディストリビューション。キーボード優先、明確な権限、ロールバックできる更新。">
   <meta name="twitter:image" content="https://whitecostume.github.io/Aurora_Linux_Web/assets/img/og.jpg">
   <link rel="canonical" href="https://whitecostume.github.io/Aurora_Linux_Web/ja/">
   <link rel="alternate" hreflang="zh-CN" href="https://whitecostume.github.io/Aurora_Linux_Web/">
@@ -28,190 +31,516 @@
   <link rel="alternate" hreflang="pt-BR" href="https://whitecostume.github.io/Aurora_Linux_Web/pt-BR/">
   <link rel="alternate" hreflang="ru" href="https://whitecostume.github.io/Aurora_Linux_Web/ru/">
   <link rel="alternate" hreflang="x-default" href="https://whitecostume.github.io/Aurora_Linux_Web/">
-  <link rel="icon" type="image/png" href="../assets/img/studio-mark.png">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body id="top">
-  <a class="skip-link" href="#main">本文へ移動</a>
+<body>
+  <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
 
-  <header class="site-header">
+  <header class="site-header" id="header">
     <div class="container header-inner">
-      <a class="brand" href="#top">
-        <img src="../assets/img/studio-mark.png" width="32" height="32" alt="">
-        <span>Aurora <span class="brand-suffix">Linux</span></span>
+      <a class="brand" href="#top" aria-label="Aurora">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6c.55 4.9 2.7 7.05 7.6 7.6-4.9.55-7.05 2.7-7.6 7.6-.55-4.9-2.7-7.05-7.6-7.6 4.9-.55 7.05-2.7 7.6-7.6Z"/><path d="M19.2 15.9c.22 1.9 1 2.68 2.9 2.9-1.9.22-2.68 1-2.9 2.9-.22-1.9-1-2.68-2.9-2.9 1.9-.22 2.68-1 2.9-2.9Z"/></svg>
+        </span>
+        <span class="brand-name">Aurora</span>
+        <span class="brand-sub">Linux</span>
       </a>
-      <nav class="site-nav" aria-label="メインナビゲーション">
-        <a href="#gallery">デスクトップ</a>
-        <a href="#roadmap">開発状況</a>
+
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a href="#design">デザイン</a>
+        <a href="#experience">体験</a>
+        <a href="#trust">セキュリティ</a>
+        <a href="#architecture">アーキテクチャ</a>
         <a href="#download">ダウンロード</a>
       </nav>
-      <div class="nav-actions">
-        <details class="language">
-          <summary aria-label="言語を選択 (日本語)">JA <span class="chevron" aria-hidden="true"></span></summary>
-          <ul class="language-list">
-            <li><a href="../" hreflang="zh-CN" lang="zh-CN">简体中文</a></li>
-            <li><a href="../en/" hreflang="en" lang="en">English</a></li>
-            <li><a href="./" hreflang="ja" lang="ja" aria-current="page">日本語</a></li>
-            <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
-            <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
-            <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
-            <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
-            <li><a href="../pt-BR/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
-            <li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li>
+
+      <div class="header-actions">
+        <div class="lang-switch">
+          <button class="lang-toggle" id="lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="言語を選択">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17"/><path d="M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3Z"/></svg>
+            <span id="lang-current">JA</span>
+            <svg class="lang-caret" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="listbox" aria-label="言語を選択" hidden>
+            <li role="none">
+              <a role="option" href="../index.html" hreflang="zh-CN" lang="zh-CN" data-locale="zh-CN">
+                <span class="lang-name">简体中文</span>
+                <span class="lang-code">ZH</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../en/index.html" hreflang="en" lang="en" data-locale="en">
+                <span class="lang-name">English</span>
+                <span class="lang-code">EN</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="./index.html" hreflang="ja" lang="ja" data-locale="ja" aria-selected="true" class="is-active">
+                <span class="lang-name">日本語</span>
+                <span class="lang-code">JA</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../ko/index.html" hreflang="ko" lang="ko" data-locale="ko">
+                <span class="lang-name">한국어</span>
+                <span class="lang-code">KO</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../de/index.html" hreflang="de" lang="de" data-locale="de">
+                <span class="lang-name">Deutsch</span>
+                <span class="lang-code">DE</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../fr/index.html" hreflang="fr" lang="fr" data-locale="fr">
+                <span class="lang-name">Français</span>
+                <span class="lang-code">FR</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../es/index.html" hreflang="es" lang="es" data-locale="es">
+                <span class="lang-name">Español</span>
+                <span class="lang-code">ES</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../pt-BR/index.html" hreflang="pt-BR" lang="pt-BR" data-locale="pt-BR">
+                <span class="lang-name">Português (Brasil)</span>
+                <span class="lang-code">PT</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../ru/index.html" hreflang="ru" lang="ru" data-locale="ru">
+                <span class="lang-name">Русский</span>
+                <span class="lang-code">RU</span>
+              </a>
+            </li>
           </ul>
-        </details>
-        <a class="nav-source" href="https://github.com/whitecostume/aurora-linux">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <a class="icon-btn header-github" href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M12 .7A11.3 11.3 0 0 0 .7 12c0 5 3.2 9.2 7.7 10.7.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a10.7 10.7 0 0 1 5.6 0c2.2-1.4 3.1-1.1 3.1-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.7 5.2-5.2 5.5.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.3 11.3 0 0 0 23.3 12 11.3 11.3 0 0 0 12 .7Z"/></svg>
+        </a>
+
+        <a class="btn btn-primary btn-sm header-cta" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+          <span>ダウンロード</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="メニュー" data-open-label="メニュー" data-close-label="メニューを閉じる">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="メインナビゲーション" hidden>
+      <a href="#design">デザイン</a>
+      <a href="#experience">体験</a>
+      <a href="#trust">セキュリティ</a>
+      <a href="#architecture">アーキテクチャ</a>
+      <a href="#download">ダウンロード</a>
+      <div class="mobile-menu-foot">
+        <a class="btn btn-primary" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">Aurora をダウンロード</a>
+        <a class="btn btn-secondary" href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
   </header>
 
-  <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
       <div class="container">
-        <div class="hero-copy">
-          <p class="product-label">Aurora Studio <span aria-hidden="true"></span> 実験的な Linux ディストリビューション</p>
-          <h1 id="hero-title">集中できるデスクトップ。</h1>
-          <p class="hero-lead">Aurora は Fedora Linux 44 bootc をベースにした実験的なデスクトップです。キーボードで操作し、アプリのアクセスを管理できます。必要に応じてシステム更新も元に戻せます。</p>
-          <div class="actions">
-            <a class="button button-primary" href="#download">ダウンロード <span class="version">v0.0.2</span></a>
-            <a class="button button-secondary" href="#roadmap">開発状況を見る <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-
-        <div class="desktop-preview" data-tabs>
-          <div class="preview-bar">
-            <span class="preview-label"><span class="monitor-icon" aria-hidden="true"></span>実機のデスクトップ</span>
-            <div class="theme-tabs" role="tablist" aria-label="デスクトップの表示テーマ" hidden>
-              <button type="button" id="theme-dark" role="tab" aria-controls="desktop-dark" aria-selected="true">ダーク</button>
-              <button type="button" id="theme-light" role="tab" aria-controls="desktop-light" aria-selected="false" tabindex="-1">ライト</button>
+        <div class="hero-head">
+          <p class="eyebrow eyebrow--pill reveal"><span class="status-dot" aria-hidden="true"></span><span>実験的プレビュー · Fedora Linux 44 bootc ベース</span></p>
+          <h1 class="reveal">
+            <span class="hero-line">静かで、速い。</span>
+            <span class="hero-line hero-line--accent">デスクトップをキーボードへ。</span>
+          </h1>
+          <div class="hero-row">
+            <p class="hero-lead reveal">Aurora は Rust と Smithay で作られた Linux デスクトップディストリビューション。読みやすいタイポグラフィ、途中で止められる動き、先に確認する AI、そしてロールバックできるアトミック更新。</p>
+            <div class="hero-actions reveal">
+              <a class="btn btn-primary" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2M5 19h14"/></svg>
+                <span>Aurora をダウンロード</span>
+              </a>
+              <a class="btn btn-secondary" href="#experience">
+                <span>デスクトップを見る</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
             </div>
           </div>
-          <figure id="desktop-dark">
-            <img src="../assets/img/desktop-dark.webp" width="1440" height="900" alt="ダークテーマの Aurora。上部のワークスペースバーと左側の Dock、ファイルと端末を表示" fetchpriority="high">
-          </figure>
-          <figure id="desktop-light" hidden>
-            <img src="../assets/img/desktop-light.webp" width="1440" height="900" alt="ライトテーマの Aurora。ファイルと端末を表示" loading="lazy">
-          </figure>
+          <ul class="hero-meta reveal">
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>Rust + Smithay ネイティブコンポジタ</span></li>
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>Wayland · キーボード優先</span></li>
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>署名付き更新 · いつでもロールバック</span></li>
+          </ul>
+        </div>
+
+        <div class="stage reveal" id="stage" data-theme="dark">
+          <div class="stage-bar">
+            <div class="stage-id">
+              <span class="stage-live" aria-hidden="true"></span>
+              <span class="stage-name">Aurora デスクトップ</span>
+              <span class="stage-dim">1440 × 900</span>
+            </div>
+            <div class="theme-switch" role="group" aria-label="デスクトッププレビューのテーマを切り替える">
+              <button class="theme-btn is-active" type="button" data-theme="dark" aria-pressed="true">ダーク</button>
+              <button class="theme-btn" type="button" data-theme="light" aria-pressed="false">ライト</button>
+            </div>
+          </div>
+          <div class="stage-screen">
+            <img id="hero-shot" src="../assets/img/desktop-dark-1440.webp"
+              srcset="../assets/img/desktop-dark-960.webp 960w, ../assets/img/desktop-dark-1440.webp 1440w"
+              sizes="(max-width: 640px) calc(100vw - 44px), (max-width: 1280px) calc(100vw - 72px), 1170px"
+              width="1440" height="900" alt="左側の Dock、ファイル、ターミナルを表示した Aurora のダークデスクトップデザイン" fetchpriority="high" decoding="async"
+              data-dark-src="../assets/img/desktop-dark-1440.webp"
+              data-dark-srcset="../assets/img/desktop-dark-960.webp 960w, ../assets/img/desktop-dark-1440.webp 1440w"
+              data-light-src="../assets/img/desktop-light-1440.webp"
+              data-light-srcset="../assets/img/desktop-light-960.webp 960w, ../assets/img/desktop-light-1440.webp 1440w"
+              data-dark-alt="左側の Dock、ファイル、ターミナルを表示した Aurora のダークデスクトップデザイン" data-light-alt="左側の Dock、ファイル、ターミナルを表示した Aurora のライトデスクトップデザイン">
+          </div>
+        </div>
+        <p class="stage-note reveal">Aurora Studio デザイン · 1440 × 900</p>
+      </div>
+    </section>
+
+    <!-- Design principles -->
+    <section class="section design" id="design">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow reveal">01 / デザインの姿勢</p>
+            <h2 class="section-title reveal"><span>ノイズを減らし、</span><strong>主導権を増やす。</strong></h2>
+          </div>
+          <p class="section-lead reveal">使いやすさを美しさより優先。Aurora はデスクトップの基本を計測可能で回帰テストできるものにします。明確な入口、静かな視覚、途中で止められる動き。</p>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle reveal">
+            <span class="principle-num">01</span>
+            <h3>静かでも、隠れない</h3>
+            <p>純黒ではなく墨色。ミントはフォーカス、進捗、操作可能な項目にだけ現れます。細い線、控えめな影、低コントラストのガラスが、内容そのものに階層を作らせます。</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">02</span>
+            <h3>キーボードが最初の道</h3>
+            <p>ランチャー、ウィンドウ概要、ワークスペース、システムパネルには直接のショートカットがあります。マウスの道も常にあり、キーボードならもっと速い。</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">03</span>
+            <h3>まず確認し、それから実行</h3>
+            <p>Aurora AI は対応する操作プランを提示するだけ。書き込みの前に範囲と影響を示し、承認を待ち、各ステップを記録します。</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">04</span>
+            <h3>戻せる更新</h3>
+            <p>システムイメージは読み取り専用で署名検証済み。更新はバックグラウンドで準備され、再起動で切り替わり、前のデプロイへ戻せます。</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="roadmap" aria-labelledby="progress-title">
+    <!-- Experience -->
+    <section class="section section--white experience" id="experience">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-head">
           <div>
-            <h2 id="progress-title">開発状況</h2>
-            <p>デスクトップパネル、ロック画面、システム設定で文字の拡大とキーボード操作を改善しています。</p>
+            <p class="eyebrow reveal">02 / デスクトップ体験</p>
+            <h2 class="section-title reveal"><span>ひとつのデスクトップに、</span><strong>静かな道具がひと揃い。</strong></h2>
           </div>
-          <p class="snapshot"><span class="status-dot" aria-hidden="true"></span>main ブランチ <time datetime="2026-12-11">2026-12-11</time></p>
+          <p class="section-lead reveal">ウィンドウ、パネル、検索、アプリが同じタイポグラフィ、モーション、権限モデルを共有します。外付けの寄せ集めではなく、システムからネイティブに育ちます。</p>
         </div>
 
-        <div class="progress-grid">
+        <div class="showcase reveal">
+          <div class="showcase-tabs" role="tablist" aria-label="インターフェースのプレビューを選択">
+            <button class="showcase-tab is-active" type="button" role="tab" id="tab-launcher" aria-controls="showcase-panel" aria-selected="true" tabindex="0"
+              data-image="../assets/img/launcher-1440.webp"
+              data-srcset="../assets/img/launcher-960.webp 960w, ../assets/img/launcher-1440.webp 1440w"
+              data-title="すべてはひとつの検索から。" data-desc="キーをひとつ押せば、アプリ、ファイル、設定を検索。一致しなければ、そのまま Aurora AI に質問できます。" data-alt="フルスクリーンのアプリグリッドと統合検索を備えた Aurora ランチャーのデザイン">
+              <span class="tab-index">01</span><span class="tab-label">ランチャー</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-smart" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="../assets/img/smart-centre-1440.webp"
+              data-srcset="../assets/img/smart-centre-960.webp 960w, ../assets/img/smart-centre-1440.webp 1440w"
+              data-title="AI、通知、クイック設定をひとつのドロワーに。" data-desc="音量を調整し、ネットワークに接続し、AI の完了した操作を確認。システムへ書き込む前にはプランを示し、承認を待ちます。" data-alt="AI、通知、クイック設定のタブを備えた Aurora スマートセンターのデザイン">
+              <span class="tab-index">02</span><span class="tab-label">スマートセンター</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-overview" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="../assets/img/overview-1440.webp"
+              data-srcset="../assets/img/overview-960.webp 960w, ../assets/img/overview-1440.webp 1440w"
+              data-title="すべてのウィンドウを、ひと目で。" data-desc="4 つのワークスペースを並べて表示。ドラッグでウィンドウを別の場所へ移し、クリックですぐ切り替え。" data-alt="4 つのワークスペースを並べた Aurora ウィンドウ概要のデザイン">
+              <span class="tab-index">03</span><span class="tab-label">ウィンドウ概要</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-lock" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="../assets/img/lock-1440.webp"
+              data-srcset="../assets/img/lock-960.webp 960w, ../assets/img/lock-1440.webp 1440w"
+              data-title="ロックしたら、痕跡を残さない。" data-desc="ロック要求が届くとロック画面だけを描画。PAM で認証すると、ウィンドウの画素を残さずセッションへ戻ります。" data-alt="大きな時計、ユーザーカード、メディアコントロールを備えた Aurora ロック画面のデザイン">
+              <span class="tab-index">04</span><span class="tab-label">ロック画面</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-settings" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="../assets/img/settings-light-1440.webp"
+              data-srcset="../assets/img/settings-light-960.webp 960w, ../assets/img/settings-light-1440.webp 1440w"
+              data-title="テーマも細部も、すぐ反映。" data-desc="ダークとライト、4 つのアクセント、動きの軽減、透明度を切り替えると、デスクトップ、ランチャー、純正アプリへすぐ適用されます。" data-alt="ライトテーマの外観ページを表示した Aurora 設定のデザイン">
+              <span class="tab-index">05</span><span class="tab-label">設定</span>
+            </button>
+          </div>
+
+          <figure class="showcase-figure" id="showcase-panel" role="tabpanel" aria-labelledby="tab-launcher" tabindex="0">
+            <div class="showcase-frame">
+              <img id="showcase-image" src="../assets/img/launcher-1440.webp"
+                srcset="../assets/img/launcher-960.webp 960w, ../assets/img/launcher-1440.webp 1440w"
+                sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) calc(100vw - 48px), 1200px"
+                width="1440" height="900" alt="フルスクリーンのアプリグリッドと統合検索を備えた Aurora ランチャーのデザイン" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="showcase-caption">
+              <div class="showcase-copy">
+                <h3 id="showcase-title">すべてはひとつの検索から。</h3>
+                <p id="showcase-desc">キーをひとつ押せば、アプリ、ファイル、設定を検索。一致しなければ、そのまま Aurora AI に質問できます。</p>
+              </div>
+              <span class="shot-note">Aurora Studio デザイン · 1440 × 900</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="capabilities">
+          <article class="capability reveal">
+            <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></span>
+            <h3>途中で止められる動き</h3>
+            <p>ウィンドウ、パネル、ワークスペースは同じばねの時間モデルを共有。新しい操作がいつでも引き継ぎ、動きを軽減すると必要なフェードだけを残します。</p>
+            <span class="cap-meta">SNAPPY 420 / 30 · GENTLE 220 / 26</span>
+          </article>
+          <article class="capability reveal">
+            <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M12 6v12M8.5 18h7"/><path d="M4 20h16" opacity=".35"/></svg></span>
+            <h3>読むためのタイポグラフィ</h3>
+            <p>Inter、Noto Sans SC、JetBrains Mono。ベースライン、行高、等幅セルを明確にし、ゴールデン画像テストで組版を固定します。</p>
+            <span class="cap-meta">Inter · Noto Sans SC · JetBrains Mono</span>
+          </article>
+          <article class="capability reveal">
+            <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><path d="M16.5 13v7M13 16.5h7" stroke-linecap="round"/></svg></span>
+            <h3>純正アプリと入力</h3>
+            <p>ファイル、ターミナル、設定、ランチャー、シェルは同じ部品を共有。fcitx5 の拼音入力と text-input-v3 は実経路で検証済みです。</p>
+            <span class="cap-meta">ファイル · ターミナル · 設定 · fcitx5</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust -->
+    <section class="trust" id="trust">
+      <div class="container">
+        <div class="section-head section-head--dark">
           <div>
-            <ol class="timeline">
-              <li>
-                <time datetime="2026-12-11">2026-12-11</time>
-                <div><h3>「ディスプレイ」と「言語」が文字の拡大に対応</h3><p>文字サイズの変更に合わせて両ページが再配置されます。解像度、表示倍率、システム言語はキーボードでも選べます。</p></div>
-              </li>
-              <li>
-                <time datetime="2026-12-10">2026-12-10</time>
-                <div><h3>パネルとロック画面のキーボード操作</h3><p>ランチャー、クイック設定、通知、スマートセンター、ロック画面が文字サイズ 125% と 150% に対応し、フォーカスとスクロールも改善しました。</p></div>
-              </li>
-              <li>
-                <time datetime="2026-12-09">2026-12-09</time>
-                <div><h3>カレンダーとアクセシビリティ設定</h3><p>独立したカレンダーアプリが繰り返し予定に対応。文字サイズ、ハイコントラスト、動きと透明度の設定を一か所にまとめました。</p></div>
-              </li>
+            <p class="eyebrow reveal">03 / 権限と AI</p>
+            <h2 class="section-title reveal"><span>AI は手伝える。</span><strong>でも勝手に決めない。</strong></h2>
+          </div>
+          <p class="section-lead reveal">自然言語をシステムの入口にできるのは、すべてのステップが見えるとき。Aurora はプラン、承認、監査を設定の奥ではなくインターフェースの一部にします。</p>
+        </div>
+
+        <div class="trust-grid">
+          <ol class="trust-steps reveal">
+            <li class="trust-step">
+              <span class="trust-num">01</span>
+              <div>
+                <h3>まずプランを見る</h3>
+                <p>自然言語の依頼を確認できるステップに変換し、読み取り、書き込み範囲、影響を明示します。</p>
+              </div>
+            </li>
+            <li class="trust-step">
+              <span class="trust-num">02</span>
+              <div>
+                <h3>あなたが承認する</h3>
+                <p>書き込みはアプリ自身の空間だけで発生。承認されるまで、アプリはオフラインまたは読み取り専用のままです。</p>
+              </div>
+            </li>
+            <li class="trust-step">
+              <span class="trust-num">03</span>
+              <div>
+                <h3>実行し、記録する</h3>
+                <p>システム操作はすべて結果を記録します。ポリシーは署名付きで、アップグレードでダウングレードできません。</p>
+              </div>
+            </li>
+          </ol>
+
+          <figure class="consent reveal" role="img" aria-label="ダウンロードフォルダを整理する前にユーザーの承認を待つ Aurora AI の操作リクエストのイメージ">
+            <div class="consent-ui" aria-hidden="true">
+              <div class="consent-head">
+                <span class="brand-mark brand-mark--sm">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6c.55 4.9 2.7 7.05 7.6 7.6-4.9.55-7.05 2.7-7.6 7.6-.55-4.9-2.7-7.05-7.6-7.6 4.9-.55 7.05-2.7 7.6-7.6Z"/><path d="M19.2 15.9c.22 1.9 1 2.68 2.9 2.9-1.9.22-2.68 1-2.9 2.9-.22-1.9-1-2.68-2.9-2.9 1.9-.22 2.68-1 2.9-2.9Z"/></svg>
+                </span>
+                <div class="consent-head-text">
+                  <span class="consent-title">Aurora AI</span>
+                  <span class="consent-status"><i></i>承認待ち</span>
+                </div>
+              </div>
+
+              <div class="consent-req">
+                <span class="consent-label">リクエスト</span>
+                <p class="consent-req-title">「ダウンロード」フォルダを整理</p>
+                <p class="consent-req-body">12 個のファイルを種類別に「書類」内の新しいフォルダへ整理します。</p>
+              </div>
+
+              <ul class="consent-list">
+                <li><span class="consent-tag">読み取り</span><span>「ダウンロード」内の 12 ファイルを確認</span></li>
+                <li><span class="consent-tag">書き込み</span><span>App Space にのみ書き込む</span></li>
+                <li><span class="consent-tag">移動</span><span>ダウンロード → 書類 / 整理済み</span></li>
+              </ul>
+
+              <p class="consent-note">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5.5 6v5c0 4.2 2.7 7.9 6.5 9.2 3.8-1.3 6.5-5 6.5-9.2V6L12 3.5Z"/><path d="m9.2 11.8 2 2 3.8-3.8"/></svg>
+                <span>影響するのはあなたの App Space のみ · すべての書き込みを監査ログに記録</span>
+              </p>
+
+              <div class="consent-actions">
+                <span class="consent-btn">キャンセル</span>
+                <span class="consent-btn consent-btn--primary">許可して実行</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <ul class="trust-metrics">
+          <li class="trust-metric reveal">
+            <span class="metric-value">App Space</span>
+            <h3>独立したアプリ空間</h3>
+            <p>user / PID / IPC / UTS / cgroup 名前空間、プライベート /tmp、ケーパビリティなし。</p>
+          </li>
+          <li class="trust-metric reveal">
+            <span class="metric-value">/usr は読み取り専用</span>
+            <h3>不変のシステムイメージ</h3>
+            <p>システムパーティションは読み取り専用。アプリはシステムファイルを変更できません。</p>
+          </li>
+          <li class="trust-metric reveal">
+            <span class="metric-value">既定で拒否</span>
+            <h3>ネットワークと機能を個別に許可</h3>
+            <p>seccomp の拒否リストとフィルタされた D-Bus が、XDG ポータルと明示されたサービスのみを公開します。</p>
+          </li>
+          <li class="trust-metric reveal">
+            <span class="metric-value">Ed25519</span>
+            <h3>署名付きポリシーとイメージ</h3>
+            <p>ポリシーとシステムイメージは署名検証され、アップグレードでダウングレードできません。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section architecture" id="architecture">
+      <div class="container">
+        <div class="arch-grid">
+          <div class="arch-copy reveal">
+            <p class="eyebrow">04 / アーキテクチャ</p>
+            <h2 class="section-title"><span>カーネルからピクセルまで、</span><strong>すべて制御下に。</strong></h2>
+            <p class="arch-lead">コンポジタは Smithay 上で Rust により記述。<code>/usr</code> は不変の bootc イメージで、システム更新はアトミックに届き、ロールバック可能です。サードパーティアプリは Flatpak、bubblewrap、XDG ポータルの背後で動作します。</p>
+            <p class="arch-body">シェル、設定、ターミナル、ファイルは純正の Wayland クライアントで、コンポジタの動きと文字描画を共有します。X11 アプリは XWayland で従来どおり合成されます。</p>
+            <ul class="chips" aria-label="Stack">
+              <li class="chip">Rust</li>
+              <li class="chip">Smithay</li>
+              <li class="chip">Wayland</li>
+              <li class="chip">GLES</li>
+              <li class="chip">Fedora 44 bootc</li>
+              <li class="chip">Flatpak</li>
+              <li class="chip">bubblewrap</li>
+              <li class="chip">XDG Portals</li>
+              <li class="chip">XWayland</li>
+              <li class="chip">fcitx5</li>
+              <li class="chip">seccomp</li>
+            </ul>
+            <div class="arch-links">
+              <a class="text-link" href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener">
+                <span>ソースコードを見る</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="text-link" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+                <span>リリースと変更履歴</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <aside class="stack reveal" aria-label="システムの層">
+            <div class="stack-head">
+              <span class="stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 8 4.5-8 4.5-8-4.5L12 4Z"/><path d="m4 12.5 8 4.5 8-4.5"/></svg></span>
+              <span>システムの層</span>
+              <span class="stack-tag">Aurora · bootc</span>
+            </div>
+            <ol class="stack-layers">
+              <li class="stack-layer"><span class="layer-index">04</span><span class="layer-tag">アプリ</span><code>Flatpak · XWayland · XDG Portals</code></li>
+              <li class="stack-layer"><span class="layer-index">03</span><span class="layer-tag">デスクトップ</span><code>aurora-shell · Files · Settings · Terminal · AI</code></li>
+              <li class="stack-layer"><span class="layer-index">02</span><span class="layer-tag">コンポジタ</span><code>aurora-comp · Smithay · Wayland · GLES</code></li>
+              <li class="stack-layer"><span class="layer-index">01</span><span class="layer-tag">システム</span><code>Fedora 44 bootc · 読み取り専用 /usr · 署名付きイメージ</code></li>
             </ol>
-            <a class="text-link" href="https://github.com/whitecostume/aurora-linux/compare/v0.0.2...817d398e636f2fdc6f5b8acd875bad2be9120055">開発コミットを見る <span aria-hidden="true">↗</span></a>
-          </div>
-
-          <article class="progress-card">
-            <figure>
-              <img src="../assets/img/display-settings.webp" width="1440" height="900" alt="文字サイズ 150% のディスプレイ設定で解像度メニューを展開" loading="lazy">
-              <figcaption>実機の画面 · ディスプレイ設定 · 文字サイズ 150%</figcaption>
-            </figure>
-            <div class="progress-next">
-              <h3>次の作業</h3>
-              <p>残りの設定ページと標準アプリの対応を進め、GPU を 2 基搭載した実機で映像出力を検証します。</p>
+            <div class="stack-foot">
+              <span><i aria-hidden="true"></i>アトミック更新 · ロールバック可能</span>
+              <code>just verify</code>
             </div>
-          </article>
+          </aside>
+        </div>
+
+        <div class="update-flow reveal">
+          <h3>更新は、トランザクションのように。</h3>
+          <ol class="update-steps">
+            <li class="update-step">
+              <span class="step-num">01</span>
+              <h4>検証</h4>
+              <p>システムが受け取る前に、イメージの署名と整合性を確認します。</p>
+            </li>
+            <li class="update-step">
+              <span class="step-num">02</span>
+              <h4>準備</h4>
+              <p>現在のセッションを止めずに、新しいデプロイをバックグラウンドでダウンロード・準備します。</p>
+            </li>
+            <li class="update-step">
+              <span class="step-num">03</span>
+              <h4>切り替えまたはロールバック</h4>
+              <p>再起動で新しいバージョンへ。必要なら前のデプロイへ戻せます。</p>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+    <!-- Download -->
+    <section class="section download" id="download">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <h2 id="gallery-title">Aurora のデスクトップ</h2>
-            <p>開発版 Aurora のスクリーンショットです。</p>
+        <div class="download-panel reveal">
+          <div class="download-bg" aria-hidden="true"></div>
+          <div class="download-copy">
+            <p class="eyebrow">05 / はじめる</p>
+            <h2><span>一度起動すれば、</span><strong>静かに仕事が始まる。</strong></h2>
+            <p>Aurora は現在実験的プレビューです。Live ISO をダウンロードし、仮想マシンや予備の端末で試してください。GPU に合わせて汎用版または NVIDIA ドライバ版を選べます。</p>
+            <div class="download-actions">
+              <a class="btn btn-primary" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2M5 19h14"/></svg>
+                <span>Live ISO をダウンロード</span>
+              </a>
+              <a class="btn btn-ghost-dark" href="https://github.com/whitecostume/aurora-linux/blob/main/docs/install.md" target="_blank" rel="noopener">
+                <span>インストールガイドを読む</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <p class="download-note">実験的プレビュー · x86-64 · コアコード Apache-2.0</p>
           </div>
-        </div>
-        <div class="gallery" data-tabs>
-          <div class="gallery-tabs" role="tablist" aria-label="デスクトップ" hidden>
-            <button type="button" id="tab-launcher" role="tab" aria-controls="scene-launcher" aria-selected="true">統合ランチャー<span aria-hidden="true">↗</span></button>
-            <button type="button" id="tab-quick" role="tab" aria-controls="scene-quick" aria-selected="false" tabindex="-1">クイック設定<span aria-hidden="true">↗</span></button>
-            <button type="button" id="tab-calendar" role="tab" aria-controls="scene-calendar" aria-selected="false" tabindex="-1">上部バーのカレンダー<span aria-hidden="true">↗</span></button>
-            <button type="button" id="tab-lock" role="tab" aria-controls="scene-lock" aria-selected="false" tabindex="-1">ロック画面<span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="gallery-panels">
-            <figure id="scene-launcher">
-              <img src="../assets/img/studio-launcher.webp" width="1440" height="900" alt="検索欄、最近使った項目、アプリ一覧がある全画面ランチャー" loading="lazy">
-              <figcaption><strong>統合ランチャー</strong> <span>アプリ、ファイル、設定を一か所で検索できます。</span></figcaption>
-            </figure>
-            <figure id="scene-quick">
-              <img src="../assets/img/studio-quick.webp" width="1440" height="900" alt="画面右側にクイック切り替え、音量と明るさのスライダーを表示" loading="lazy">
-              <figcaption><strong>クイック設定</strong> <span>接続、おやすみモード、音量、明るさを一つのパネルで調整できます。</span></figcaption>
-            </figure>
-            <figure id="scene-calendar">
-              <img src="../assets/img/studio-calendar.webp" width="1440" height="900" alt="上部バーの下に表示した月間カレンダーと選択日の予定" loading="lazy">
-              <figcaption><strong>上部バーのカレンダー</strong> <span>時計から予定を確認し、カレンダーアプリで繰り返し予定を登録できます。</span></figcaption>
-            </figure>
-            <figure id="scene-lock">
-              <img src="../assets/img/studio-lock.webp" width="1440" height="900" alt="時計、パスワード欄、メディアカードがあるダークテーマのロック画面" loading="lazy">
-              <figcaption><strong>ロック画面</strong> <span>ロック中も対応するメディアを操作でき、システムのパスワードでロックを解除できます。</span></figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="features" aria-labelledby="principles">
-      <div class="container">
-        <div class="section-heading">
-          <h2 id="principles">Aurora のしくみ</h2>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <p class="feature-tag">Rust · Smithay · Wayland</p>
-            <h3>キーボードで操作</h3>
-            <p>左側の Dock と上部のワークスペースバーからよく使う機能にすぐアクセスできます。検索やウィンドウ、ワークスペースの切り替えはキーボードでも行えます。</p>
-          </article>
-          <article class="feature-card" id="security">
-            <p class="feature-tag">Flatpak · XDG Portals</p>
-            <h3>必要なアクセスを許可</h3>
-            <p>隔離されたアプリはデスクトップポータルを通じてファイルなどへのアクセスを要求します。アシスタントが対応するシステム変更を行う際は、計画を表示して承認を求めます。</p>
-          </article>
-          <article class="feature-card" id="architecture">
-            <p class="feature-tag">Fedora Linux 44 · bootc</p>
-            <h3>元に戻せるシステム更新</h3>
-            <p>Aurora はイメージの署名を検証し、bootc で次回の再起動に向けて更新を準備します。必要に応じて以前の状態に戻せます。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section download-section" id="download" aria-labelledby="download-title">
-      <div class="container">
-        <div class="download-panel">
-          <div>
-            <h2 id="download-title">Aurora Linux を試す</h2>
-            <p>公開リリースには x86-64 向け Live ISO があります。リリースノートに ORAS のダウンロードコマンドと SHA-256 チェックサムが掲載されています。</p>
-          </div>
-          <div class="download-actions">
-            <a class="button button-primary" href="https://github.com/whitecostume/aurora-linux/releases/tag/v0.0.2">リリースを開く <span class="version">v0.0.2</span> <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="https://github.com/whitecostume/aurora-linux/blob/main/docs/install.md">インストールガイド <span aria-hidden="true">↗</span></a>
+          <div class="download-variants">
+            <p class="variants-label">利用可能なイメージ</p>
+            <a class="variant" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+              <strong>汎用版</strong>
+              <small>Intel · AMD · 仮想マシン · Nouveau</small>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="variant" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+              <strong>NVIDIA オープン</strong>
+              <small>Turing 以降</small>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="variant" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+              <strong>NVIDIA R580</strong>
+              <small>Pascal および GTX 10 シリーズ</small>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -219,18 +548,57 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="brand" href="#top">
-        <img src="../assets/img/studio-mark.png" width="26" height="26" alt="">
-        <span>Aurora <span class="brand-suffix">Linux</span></span>
-      </a>
-      <nav aria-label="フッターナビゲーション">
-        <a href="https://github.com/whitecostume/aurora-linux/wiki">Wiki</a>
-        <a href="https://github.com/whitecostume/aurora-linux">プロジェクトのソース</a>
-        <a href="https://github.com/whitecostume/Aurora_Linux_Web">サイトのソース</a>
-      </nav>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Aurora">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6c.55 4.9 2.7 7.05 7.6 7.6-4.9.55-7.05 2.7-7.6 7.6-.55-4.9-2.7-7.05-7.6-7.6 4.9-.55 7.05-2.7 7.6-7.6Z"/><path d="M19.2 15.9c.22 1.9 1 2.68 2.9 2.9-1.9.22-2.68 1-2.9 2.9-.22-1.9-1-2.68-2.9-2.9 1.9-.22 2.68-1 2.9-2.9Z"/></svg>
+            </span>
+            <span class="brand-name">Aurora</span>
+            <span class="brand-sub">Linux</span>
+          </a>
+          <p>Rust と Smithay で作られ、Fedora bootc をベースにした静かな Linux デスクトップディストリビューション。</p>
+        </div>
+
+        <nav class="footer-col" aria-label="製品">
+          <h3>製品</h3>
+          <ul>
+            <li><a href="#design">デザイン</a></li>
+            <li><a href="#experience">体験</a></li>
+            <li><a href="#trust">セキュリティ</a></li>
+            <li><a href="#architecture">アーキテクチャ</a></li>
+            <li><a href="#download">ダウンロード</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="リソース">
+          <h3>リソース</h3>
+          <ul>
+            <li><a href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">リリースと変更履歴</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux/blob/main/docs/install.md" target="_blank" rel="noopener">インストールガイド</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener">ソースコード</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux/wiki" target="_blank" rel="noopener">ドキュメントと Wiki</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="プロジェクト">
+          <h3>プロジェクト</h3>
+          <ul>
+            <li><a href="https://github.com/whitecostume" target="_blank" rel="noopener">whitecostume</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux/graphs/contributors" target="_blank" rel="noopener">コントリビューター</a></li>
+            <li><a href="https://github.com/whitecostume/Aurora_Linux_Web" target="_blank" rel="noopener">サイトのソース</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Aurora contributors · 無断転載を禁じます</p>
+        <p>コアコード Apache-2.0 · 静的サイト · GitHub Pages でホスト</p>
+      </div>
     </div>
   </footer>
+
   <script src="../assets/js/main.js" defer></script>
 </body>
 </html>

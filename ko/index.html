@@ -1,21 +1,24 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aurora Linux | 집중을 위한 데스크톱</title>
-  <meta name="description" content="Aurora는 Fedora Linux 44 bootc 기반의 실험적인 Linux 데스크톱입니다. Studio 화면과 개발 현황을 살펴보고 공개 Live ISO를 사용해 보세요.">
-  <meta name="theme-color" content="#04070a">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Aurora — 조용하고 빠른 Linux 데스크톱</title>
+  <meta name="description" content="Aurora는 Rust와 Smithay로 만들고 Fedora 44 bootc를 기반으로 한 Linux 데스크톱 배포판입니다. 키보드 우선, 명확한 권한, 되돌릴 수 있는 업데이트.">
+  <meta name="theme-color" content="#f4f8f6">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://whitecostume.github.io/Aurora_Linux_Web/ko/">
-  <meta property="og:site_name" content="Aurora Linux">
+  <meta property="og:site_name" content="Aurora 极光">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="Aurora Linux | 집중을 위한 데스크톱">
-  <meta property="og:description" content="Aurora는 Fedora Linux 44 bootc 기반의 실험적인 Linux 데스크톱입니다. Studio 화면과 개발 현황을 살펴보고 공개 Live ISO를 사용해 보세요.">
+  <meta property="og:title" content="Aurora — 조용하고 빠른 Linux 데스크톱">
+  <meta property="og:description" content="Aurora는 Rust와 Smithay로 만들고 Fedora 44 bootc를 기반으로 한 Linux 데스크톱 배포판입니다. 키보드 우선, 명확한 권한, 되돌릴 수 있는 업데이트.">
   <meta property="og:image" content="https://whitecostume.github.io/Aurora_Linux_Web/assets/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aurora — 조용하고 빠른 Linux 데스크톱">
+  <meta name="twitter:description" content="Aurora는 Rust와 Smithay로 만들고 Fedora 44 bootc를 기반으로 한 Linux 데스크톱 배포판입니다. 키보드 우선, 명확한 권한, 되돌릴 수 있는 업데이트.">
   <meta name="twitter:image" content="https://whitecostume.github.io/Aurora_Linux_Web/assets/img/og.jpg">
   <link rel="canonical" href="https://whitecostume.github.io/Aurora_Linux_Web/ko/">
   <link rel="alternate" hreflang="zh-CN" href="https://whitecostume.github.io/Aurora_Linux_Web/">
@@ -28,190 +31,516 @@
   <link rel="alternate" hreflang="pt-BR" href="https://whitecostume.github.io/Aurora_Linux_Web/pt-BR/">
   <link rel="alternate" hreflang="ru" href="https://whitecostume.github.io/Aurora_Linux_Web/ru/">
   <link rel="alternate" hreflang="x-default" href="https://whitecostume.github.io/Aurora_Linux_Web/">
-  <link rel="icon" type="image/png" href="../assets/img/studio-mark.png">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body id="top">
+<body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-  <header class="site-header">
+  <header class="site-header" id="header">
     <div class="container header-inner">
-      <a class="brand" href="#top">
-        <img src="../assets/img/studio-mark.png" width="32" height="32" alt="">
-        <span>Aurora <span class="brand-suffix">Linux</span></span>
+      <a class="brand" href="#top" aria-label="Aurora">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6c.55 4.9 2.7 7.05 7.6 7.6-4.9.55-7.05 2.7-7.6 7.6-.55-4.9-2.7-7.05-7.6-7.6 4.9-.55 7.05-2.7 7.6-7.6Z"/><path d="M19.2 15.9c.22 1.9 1 2.68 2.9 2.9-1.9.22-2.68 1-2.9 2.9-.22-1.9-1-2.68-2.9-2.9 1.9-.22 2.68-1 2.9-2.9Z"/></svg>
+        </span>
+        <span class="brand-name">Aurora</span>
+        <span class="brand-sub">Linux</span>
       </a>
-      <nav class="site-nav" aria-label="기본 탐색">
-        <a href="#gallery">데스크톱</a>
-        <a href="#roadmap">개발 현황</a>
+
+      <nav class="nav-links" aria-label="기본 탐색">
+        <a href="#design">디자인</a>
+        <a href="#experience">경험</a>
+        <a href="#trust">보안</a>
+        <a href="#architecture">아키텍처</a>
         <a href="#download">다운로드</a>
       </nav>
-      <div class="nav-actions">
-        <details class="language">
-          <summary aria-label="언어 선택 (한국어)">KO <span class="chevron" aria-hidden="true"></span></summary>
-          <ul class="language-list">
-            <li><a href="../" hreflang="zh-CN" lang="zh-CN">简体中文</a></li>
-            <li><a href="../en/" hreflang="en" lang="en">English</a></li>
-            <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
-            <li><a href="./" hreflang="ko" lang="ko" aria-current="page">한국어</a></li>
-            <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
-            <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
-            <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
-            <li><a href="../pt-BR/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
-            <li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li>
+
+      <div class="header-actions">
+        <div class="lang-switch">
+          <button class="lang-toggle" id="lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="언어 선택">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17"/><path d="M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3Z"/></svg>
+            <span id="lang-current">KO</span>
+            <svg class="lang-caret" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="listbox" aria-label="언어 선택" hidden>
+            <li role="none">
+              <a role="option" href="../index.html" hreflang="zh-CN" lang="zh-CN" data-locale="zh-CN">
+                <span class="lang-name">简体中文</span>
+                <span class="lang-code">ZH</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../en/index.html" hreflang="en" lang="en" data-locale="en">
+                <span class="lang-name">English</span>
+                <span class="lang-code">EN</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../ja/index.html" hreflang="ja" lang="ja" data-locale="ja">
+                <span class="lang-name">日本語</span>
+                <span class="lang-code">JA</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="./index.html" hreflang="ko" lang="ko" data-locale="ko" aria-selected="true" class="is-active">
+                <span class="lang-name">한국어</span>
+                <span class="lang-code">KO</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../de/index.html" hreflang="de" lang="de" data-locale="de">
+                <span class="lang-name">Deutsch</span>
+                <span class="lang-code">DE</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../fr/index.html" hreflang="fr" lang="fr" data-locale="fr">
+                <span class="lang-name">Français</span>
+                <span class="lang-code">FR</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../es/index.html" hreflang="es" lang="es" data-locale="es">
+                <span class="lang-name">Español</span>
+                <span class="lang-code">ES</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../pt-BR/index.html" hreflang="pt-BR" lang="pt-BR" data-locale="pt-BR">
+                <span class="lang-name">Português (Brasil)</span>
+                <span class="lang-code">PT</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="option" href="../ru/index.html" hreflang="ru" lang="ru" data-locale="ru">
+                <span class="lang-name">Русский</span>
+                <span class="lang-code">RU</span>
+              </a>
+            </li>
           </ul>
-        </details>
-        <a class="nav-source" href="https://github.com/whitecostume/aurora-linux">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <a class="icon-btn header-github" href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M12 .7A11.3 11.3 0 0 0 .7 12c0 5 3.2 9.2 7.7 10.7.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a10.7 10.7 0 0 1 5.6 0c2.2-1.4 3.1-1.1 3.1-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.7 5.2-5.2 5.5.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.3 11.3 0 0 0 23.3 12 11.3 11.3 0 0 0 12 .7Z"/></svg>
+        </a>
+
+        <a class="btn btn-primary btn-sm header-cta" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+          <span>다운로드</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴" data-open-label="메뉴" data-close-label="메뉴 닫기">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="기본 탐색" hidden>
+      <a href="#design">디자인</a>
+      <a href="#experience">경험</a>
+      <a href="#trust">보안</a>
+      <a href="#architecture">아키텍처</a>
+      <a href="#download">다운로드</a>
+      <div class="mobile-menu-foot">
+        <a class="btn btn-primary" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">Aurora 다운로드</a>
+        <a class="btn btn-secondary" href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
   </header>
 
-  <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
       <div class="container">
-        <div class="hero-copy">
-          <p class="product-label">Aurora Studio <span aria-hidden="true"></span> 실험적인 Linux 배포판</p>
-          <h1 id="hero-title">집중을 위한 데스크톱.</h1>
-          <p class="hero-lead">Aurora는 Fedora Linux 44 bootc 기반의 실험적인 데스크톱입니다. 키보드로 조작하고 앱에 부여할 권한을 선택할 수 있습니다. 필요할 때 시스템 업데이트를 되돌릴 수 있습니다.</p>
-          <div class="actions">
-            <a class="button button-primary" href="#download">다운로드 <span class="version">v0.0.2</span></a>
-            <a class="button button-secondary" href="#roadmap">개발 현황 보기 <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-
-        <div class="desktop-preview" data-tabs>
-          <div class="preview-bar">
-            <span class="preview-label"><span class="monitor-icon" aria-hidden="true"></span>실제 데스크톱 미리보기</span>
-            <div class="theme-tabs" role="tablist" aria-label="데스크톱 미리보기 테마" hidden>
-              <button type="button" id="theme-dark" role="tab" aria-controls="desktop-dark" aria-selected="true">어둡게</button>
-              <button type="button" id="theme-light" role="tab" aria-controls="desktop-light" aria-selected="false" tabindex="-1">밝게</button>
+        <div class="hero-head">
+          <p class="eyebrow eyebrow--pill reveal"><span class="status-dot" aria-hidden="true"></span><span>실험적 미리보기 · Fedora Linux 44 bootc 기반</span></p>
+          <h1 class="reveal">
+            <span class="hero-line">조용하고 빠르게,</span>
+            <span class="hero-line hero-line--accent">데스크톱을 키보드로.</span>
+          </h1>
+          <div class="hero-row">
+            <p class="hero-lead reveal">Aurora는 Rust와 Smithay로 만든 Linux 데스크톱 배포판입니다. 읽기 좋은 타이포그래피, 중간에 멈출 수 있는 움직임, 먼저 묻는 AI, 되돌릴 수 있는 원자적 업데이트.</p>
+            <div class="hero-actions reveal">
+              <a class="btn btn-primary" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2M5 19h14"/></svg>
+                <span>Aurora 다운로드</span>
+              </a>
+              <a class="btn btn-secondary" href="#experience">
+                <span>데스크톱 둘러보기</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
             </div>
           </div>
-          <figure id="desktop-dark">
-            <img src="../assets/img/desktop-dark.webp" width="1440" height="900" alt="어두운 Aurora 데스크톱에 작업 공간 표시줄, 왼쪽 Dock, 파일 관리자와 터미널이 표시됨" fetchpriority="high">
-          </figure>
-          <figure id="desktop-light" hidden>
-            <img src="../assets/img/desktop-light.webp" width="1440" height="900" alt="밝은 Aurora 데스크톱에 파일 관리자와 터미널이 표시됨" loading="lazy">
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="roadmap" aria-labelledby="progress-title">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <h2 id="progress-title">개발 현황</h2>
-            <p>데스크톱 패널, 잠금 화면, 시스템 설정에 큰 글자와 키보드 탐색을 적용하고 있습니다.</p>
-          </div>
-          <p class="snapshot"><span class="status-dot" aria-hidden="true"></span>main 브랜치 <time datetime="2026-12-11">2026-12-11</time></p>
+          <ul class="hero-meta reveal">
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>Rust + Smithay 네이티브 합성기</span></li>
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>Wayland · 키보드 우선</span></li>
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>서명된 업데이트 · 즉시 롤백</span></li>
+          </ul>
         </div>
 
-        <div class="progress-grid">
-          <div>
-            <ol class="timeline">
-              <li>
-                <time datetime="2026-12-11">2026-12-11</time>
-                <div><h3>디스플레이 및 언어 설정의 큰 글자 지원</h3><p>글자 크기에 따라 두 페이지가 즉시 재배치됩니다. 키보드로 해상도, 화면 배율, 시스템 언어를 선택할 수 있습니다.</p></div>
-              </li>
-              <li>
-                <time datetime="2026-12-10">2026-12-10</time>
-                <div><h3>패널과 잠금 화면의 키보드 조작</h3><p>런처, 빠른 설정, 알림 센터, 스마트 센터와 잠금 화면이 125% 및 150% 글자 크기를 지원합니다. 키보드 포커스와 스크롤도 개선했습니다.</p></div>
-              </li>
-              <li>
-                <time datetime="2026-12-09">2026-12-09</time>
-                <div><h3>독립 캘린더와 접근성 설정</h3><p>새 캘린더 앱은 반복 일정을 지원합니다. 접근성 설정에서 글자 크기, 고대비, 동작 효과, 투명도를 조정할 수 있습니다.</p></div>
-              </li>
-            </ol>
-            <a class="text-link" href="https://github.com/whitecostume/aurora-linux/compare/v0.0.2...817d398e636f2fdc6f5b8acd875bad2be9120055">개발 커밋 보기 <span aria-hidden="true">↗</span></a>
-          </div>
-
-          <article class="progress-card">
-            <figure>
-              <img src="../assets/img/display-settings.webp" width="1440" height="900" alt="글자 크기 150%로 열린 Aurora 디스플레이 설정의 해상도 메뉴" loading="lazy">
-              <figcaption>실제 화면 · 디스플레이 설정 · 글자 크기 150%</figcaption>
-            </figure>
-            <div class="progress-next">
-              <h3>다음 작업</h3>
-              <p>나머지 설정 페이지와 기본 앱의 접근성 지원을 늘리고, GPU가 두 개인 실제 장치에서 화면 출력을 검증합니다.</p>
+        <div class="stage reveal" id="stage" data-theme="dark">
+          <div class="stage-bar">
+            <div class="stage-id">
+              <span class="stage-live" aria-hidden="true"></span>
+              <span class="stage-name">Aurora 데스크톱</span>
+              <span class="stage-dim">1440 × 900</span>
             </div>
-          </article>
+            <div class="theme-switch" role="group" aria-label="데스크톱 미리보기 테마 전환">
+              <button class="theme-btn is-active" type="button" data-theme="dark" aria-pressed="true">어두운 테마</button>
+              <button class="theme-btn" type="button" data-theme="light" aria-pressed="false">밝은 테마</button>
+            </div>
+          </div>
+          <div class="stage-screen">
+            <img id="hero-shot" src="../assets/img/desktop-dark-1440.webp"
+              srcset="../assets/img/desktop-dark-960.webp 960w, ../assets/img/desktop-dark-1440.webp 1440w"
+              sizes="(max-width: 640px) calc(100vw - 44px), (max-width: 1280px) calc(100vw - 72px), 1170px"
+              width="1440" height="900" alt="왼쪽 Dock, 파일, 터미널이 보이는 Aurora 어두운 데스크톱 디자인" fetchpriority="high" decoding="async"
+              data-dark-src="../assets/img/desktop-dark-1440.webp"
+              data-dark-srcset="../assets/img/desktop-dark-960.webp 960w, ../assets/img/desktop-dark-1440.webp 1440w"
+              data-light-src="../assets/img/desktop-light-1440.webp"
+              data-light-srcset="../assets/img/desktop-light-960.webp 960w, ../assets/img/desktop-light-1440.webp 1440w"
+              data-dark-alt="왼쪽 Dock, 파일, 터미널이 보이는 Aurora 어두운 데스크톱 디자인" data-light-alt="왼쪽 Dock, 파일, 터미널이 보이는 Aurora 밝은 데스크톱 디자인">
+          </div>
         </div>
+        <p class="stage-note reveal">Aurora Studio 디자인 · 1440 × 900</p>
       </div>
     </section>
 
-    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+    <!-- Design principles -->
+    <section class="section design" id="design">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-head">
           <div>
-            <h2 id="gallery-title">Aurora 데스크톱 둘러보기</h2>
-            <p>개발 중인 Aurora의 실제 화면입니다.</p>
+            <p class="eyebrow reveal">01 / 디자인 원칙</p>
+            <h2 class="section-title reveal"><span>방해는 줄이고,</span><strong>주도권은 더.</strong></h2>
           </div>
+          <p class="section-lead reveal">쓰기 좋음이 예쁨보다 먼저입니다. Aurora는 데스크톱의 기본을 측정하고 회귀 테스트할 수 있게 만듭니다. 명확한 진입점, 조용한 시각, 멈출 수 있는 움직임.</p>
         </div>
-        <div class="gallery" data-tabs>
-          <div class="gallery-tabs" role="tablist" aria-label="데스크톱" hidden>
-            <button type="button" id="tab-launcher" role="tab" aria-controls="scene-launcher" aria-selected="true">통합 런처<span aria-hidden="true">↗</span></button>
-            <button type="button" id="tab-quick" role="tab" aria-controls="scene-quick" aria-selected="false" tabindex="-1">빠른 설정<span aria-hidden="true">↗</span></button>
-            <button type="button" id="tab-calendar" role="tab" aria-controls="scene-calendar" aria-selected="false" tabindex="-1">상단 바 캘린더<span aria-hidden="true">↗</span></button>
-            <button type="button" id="tab-lock" role="tab" aria-controls="scene-lock" aria-selected="false" tabindex="-1">잠금 화면<span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="gallery-panels">
-            <figure id="scene-launcher">
-              <img src="../assets/img/studio-launcher.webp" width="1440" height="900" alt="검색창, 최근 항목, 앱 격자가 있는 전체 화면 런처" loading="lazy">
-              <figcaption><strong>통합 런처</strong> <span>앱, 파일, 설정을 한곳에서 검색합니다.</span></figcaption>
-            </figure>
-            <figure id="scene-quick">
-              <img src="../assets/img/studio-quick.webp" width="1440" height="900" alt="빠른 전환 버튼과 음량 및 밝기 슬라이더가 있는 오른쪽 패널" loading="lazy">
-              <figcaption><strong>빠른 설정</strong> <span>한 패널에서 연결, 방해 금지, 음량, 밝기를 조절합니다.</span></figcaption>
-            </figure>
-            <figure id="scene-calendar">
-              <img src="../assets/img/studio-calendar.webp" width="1440" height="900" alt="상단 바 아래에 월간 달력과 선택한 날짜의 일정이 표시됨" loading="lazy">
-              <figcaption><strong>상단 바 캘린더</strong> <span>시계에서 일정을 확인하거나 캘린더 앱에서 반복 일정을 만듭니다.</span></figcaption>
-            </figure>
-            <figure id="scene-lock">
-              <img src="../assets/img/studio-lock.webp" width="1440" height="900" alt="시계, 비밀번호 입력란, 미디어 카드가 있는 어두운 잠금 화면" loading="lazy">
-              <figcaption><strong>잠금 화면</strong> <span>화면이 잠긴 동안 지원되는 미디어를 조작하고 시스템 비밀번호로 잠금을 해제합니다.</span></figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="features" aria-labelledby="principles">
-      <div class="container">
-        <div class="section-heading">
-          <h2 id="principles">Aurora의 작동 방식</h2>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <p class="feature-tag">Rust · Smithay · Wayland</p>
-            <h3>키보드 중심</h3>
-            <p>왼쪽 Dock과 상단 작업 공간 표시줄에서 자주 쓰는 기능에 접근할 수 있습니다. 키보드로 검색하거나 창과 작업 공간을 전환할 수 있습니다.</p>
+        <div class="principles-grid">
+          <article class="principle reveal">
+            <span class="principle-num">01</span>
+            <h3>조용하지만 숨지 않음</h3>
+            <p>순수한 검정 대신 먹색. 민트는 포커스, 진행률, 동작 항목에만 나타납니다. 얇은 선, 절제된 그림자, 낮은 대비의 유리가 콘텐츠 자체에 위계를 만듭니다.</p>
           </article>
-          <article class="feature-card" id="security">
-            <p class="feature-tag">Flatpak · XDG Portals</p>
-            <h3>필요할 때 권한 부여</h3>
-            <p>격리된 앱은 데스크톱 포털을 통해 파일 등 필요한 기능에 접근 권한을 요청합니다. 도우미는 지원되는 시스템 변경에 앞서 계획을 보여 주고 승인을 요청합니다.</p>
+          <article class="principle reveal">
+            <span class="principle-num">02</span>
+            <h3>키보드가 첫 번째 길</h3>
+            <p>런처, 창 개요, 작업 공간, 시스템 패널에는 바로 쓰는 단축키가 있습니다. 마우스 경로도 늘 있고, 키보드가 더 빠릅니다.</p>
           </article>
-          <article class="feature-card" id="architecture">
-            <p class="feature-tag">Fedora Linux 44 · bootc</p>
+          <article class="principle reveal">
+            <span class="principle-num">03</span>
+            <h3>먼저 묻고, 그다음 실행</h3>
+            <p>Aurora AI는 지원되는 작업 계획만 제안합니다. 쓰기 전에 범위와 영향을 보여 주고 승인을 기다리며 모든 단계를 기록합니다.</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">04</span>
             <h3>되돌릴 수 있는 업데이트</h3>
-            <p>Aurora는 이미지 서명을 검증하고 bootc로 다음 재시작에 적용할 업데이트를 준비합니다. 필요하면 이전 배포 상태로 돌아갈 수 있습니다.</p>
+            <p>시스템 이미지는 읽기 전용이고 서명을 검증합니다. 업데이트는 백그라운드에서 준비되고 재부팅 때 전환되며 이전 배포로 돌아갈 수 있습니다.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section download-section" id="download" aria-labelledby="download-title">
+    <!-- Experience -->
+    <section class="section section--white experience" id="experience">
       <div class="container">
-        <div class="download-panel">
+        <div class="section-head">
           <div>
-            <h2 id="download-title">Aurora Linux 사용해 보기</h2>
-            <p>공개 릴리스는 x86-64 Live ISO를 제공합니다. 릴리스 노트에 ORAS 다운로드 명령과 SHA-256 체크섬 파일이 있습니다.</p>
+            <p class="eyebrow reveal">02 / 데스크톱 경험</p>
+            <h2 class="section-title reveal"><span>하나의 데스크톱,</span><strong>조용한 도구 한 벌.</strong></h2>
           </div>
-          <div class="download-actions">
-            <a class="button button-primary" href="https://github.com/whitecostume/aurora-linux/releases/tag/v0.0.2">릴리스 열기 <span class="version">v0.0.2</span> <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="https://github.com/whitecostume/aurora-linux/blob/main/docs/install.md">설치 안내서 <span aria-hidden="true">↗</span></a>
+          <p class="section-lead reveal">창, 패널, 검색, 앱이 같은 타이포그래피와 모션, 권한 모델을 공유합니다. 밖에서 붙인 부품이 아니라 시스템에서 네이티브로 자랍니다.</p>
+        </div>
+
+        <div class="showcase reveal">
+          <div class="showcase-tabs" role="tablist" aria-label="인터페이스 미리보기 선택">
+            <button class="showcase-tab is-active" type="button" role="tab" id="tab-launcher" aria-controls="showcase-panel" aria-selected="true" tabindex="0"
+              data-image="../assets/img/launcher-1440.webp"
+              data-srcset="../assets/img/launcher-960.webp 960w, ../assets/img/launcher-1440.webp 1440w"
+              data-title="한 번의 검색으로 시작합니다." data-desc="키 하나로 앱, 파일, 설정을 검색합니다. 일치하는 항목이 없으면 질문을 바로 Aurora AI에 넘깁니다." data-alt="전체 화면 앱 그리드와 통합 검색을 갖춘 Aurora 런처 디자인">
+              <span class="tab-index">01</span><span class="tab-label">런처</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-smart" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="../assets/img/smart-centre-1440.webp"
+              data-srcset="../assets/img/smart-centre-960.webp 960w, ../assets/img/smart-centre-1440.webp 1440w"
+              data-title="AI, 알림, 빠른 설정을 한 서랍에." data-desc="볼륨을 조절하고, 네트워크에 연결하고, AI가 한 일을 확인합니다. 시스템에 쓰기 전에는 계획을 보여 주고 승인을 기다립니다." data-alt="AI, 알림, 빠른 설정 탭을 갖춘 Aurora 스마트 센터 디자인">
+              <span class="tab-index">02</span><span class="tab-label">스마트 센터</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-overview" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="../assets/img/overview-1440.webp"
+              data-srcset="../assets/img/overview-960.webp 960w, ../assets/img/overview-1440.webp 1440w"
+              data-title="모든 창을 한눈에." data-desc="네 작업 공간을 나란히 표시합니다. 창을 다른 곳으로 끌어 옮기거나 클릭해서 바로 전환합니다." data-alt="네 작업 공간을 나란히 보여 주는 Aurora 창 개요 디자인">
+              <span class="tab-index">03</span><span class="tab-label">창 개요</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-lock" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="../assets/img/lock-1440.webp"
+              data-srcset="../assets/img/lock-960.webp 960w, ../assets/img/lock-1440.webp 1440w"
+              data-title="잠그면 흔적도 남기지 않습니다." data-desc="잠금 요청이 오면 잠금 화면만 렌더링합니다. PAM 인증을 통과하면 창 픽셀을 남기지 않고 세션으로 돌아옵니다." data-alt="큰 시계, 사용자 카드, 미디어 컨트롤이 있는 Aurora 잠금 화면 디자인">
+              <span class="tab-index">04</span><span class="tab-label">잠금 화면</span>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-settings" aria-controls="showcase-panel" aria-selected="false" tabindex="-1"
+              data-image="../assets/img/settings-light-1440.webp"
+              data-srcset="../assets/img/settings-light-960.webp 960w, ../assets/img/settings-light-1440.webp 1440w"
+              data-title="테마와 세부 설정이 즉시 적용됩니다." data-desc="밝은/어두운 테마, 네 가지 강조색, 모션 및 투명도 줄이기를 바꾸면 데스크톱, 런처, 자체 앱에 바로 적용됩니다." data-alt="밝은 테마의 모양 페이지를 보여 주는 Aurora 설정 디자인">
+              <span class="tab-index">05</span><span class="tab-label">설정</span>
+            </button>
+          </div>
+
+          <figure class="showcase-figure" id="showcase-panel" role="tabpanel" aria-labelledby="tab-launcher" tabindex="0">
+            <div class="showcase-frame">
+              <img id="showcase-image" src="../assets/img/launcher-1440.webp"
+                srcset="../assets/img/launcher-960.webp 960w, ../assets/img/launcher-1440.webp 1440w"
+                sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) calc(100vw - 48px), 1200px"
+                width="1440" height="900" alt="전체 화면 앱 그리드와 통합 검색을 갖춘 Aurora 런처 디자인" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="showcase-caption">
+              <div class="showcase-copy">
+                <h3 id="showcase-title">한 번의 검색으로 시작합니다.</h3>
+                <p id="showcase-desc">키 하나로 앱, 파일, 설정을 검색합니다. 일치하는 항목이 없으면 질문을 바로 Aurora AI에 넘깁니다.</p>
+              </div>
+              <span class="shot-note">Aurora Studio 디자인 · 1440 × 900</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="capabilities">
+          <article class="capability reveal">
+            <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></span>
+            <h3>멈출 수 있는 움직임</h3>
+            <p>창, 패널, 작업 공간이 같은 스프링 시간 모델을 공유합니다. 새 동작이 언제든 이어받고, 모션 줄이기를 켜면 꼭 필요한 페이드만 남습니다.</p>
+            <span class="cap-meta">SNAPPY 420 / 30 · GENTLE 220 / 26</span>
+          </article>
+          <article class="capability reveal">
+            <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M12 6v12M8.5 18h7"/><path d="M4 20h16" opacity=".35"/></svg></span>
+            <h3>읽기 위한 타이포그래피</h3>
+            <p>Inter, Noto Sans SC, JetBrains Mono. 기준선, 줄 높이, 고정폭 셀을 명확히 하고 골든 이미지 테스트로 조판을 고정합니다.</p>
+            <span class="cap-meta">Inter · Noto Sans SC · JetBrains Mono</span>
+          </article>
+          <article class="capability reveal">
+            <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><path d="M16.5 13v7M13 16.5h7" stroke-linecap="round"/></svg></span>
+            <h3>자체 앱과 입력기</h3>
+            <p>파일, 터미널, 설정, 런처, 셸이 같은 컴포넌트를 씁니다. fcitx5 병음 입력과 text-input-v3는 실제 경로에서 검증했습니다.</p>
+            <span class="cap-meta">파일 · 터미널 · 설정 · fcitx5</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust -->
+    <section class="trust" id="trust">
+      <div class="container">
+        <div class="section-head section-head--dark">
+          <div>
+            <p class="eyebrow reveal">03 / 권한과 AI</p>
+            <h2 class="section-title reveal"><span>AI는 일을 돕습니다.</span><strong>대신 결정하지는 않습니다.</strong></h2>
+          </div>
+          <p class="section-lead reveal">모든 단계가 보일 때 자연어는 시스템 인터페이스가 될 수 있습니다. Aurora는 계획, 승인, 감사를 설정 깊숙이 숨기지 않고 인터페이스의 일부로 만듭니다.</p>
+        </div>
+
+        <div class="trust-grid">
+          <ol class="trust-steps reveal">
+            <li class="trust-step">
+              <span class="trust-num">01</span>
+              <div>
+                <h3>먼저 계획 보기</h3>
+                <p>자연어 요청을 검토 가능한 단계로 바꾸고 읽기, 쓰기 범위, 영향을 표시합니다.</p>
+              </div>
+            </li>
+            <li class="trust-step">
+              <span class="trust-num">02</span>
+              <div>
+                <h3>당신이 승인</h3>
+                <p>쓰기는 앱 자체 공간 안에서만 일어납니다. 승인 전에는 앱이 오프라인이거나 읽기 전용으로 남습니다.</p>
+              </div>
+            </li>
+            <li class="trust-step">
+              <span class="trust-num">03</span>
+              <div>
+                <h3>실행하고 기록</h3>
+                <p>모든 시스템 작업은 결과를 기록합니다. 정책에는 서명이 있어 업그레이드로 다운그레이드할 수 없습니다.</p>
+              </div>
+            </li>
+          </ol>
+
+          <figure class="consent reveal" role="img" aria-label="다운로드 폴더를 정리하기 전에 사용자 승인을 기다리는 Aurora AI 작업 요청 예시">
+            <div class="consent-ui" aria-hidden="true">
+              <div class="consent-head">
+                <span class="brand-mark brand-mark--sm">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6c.55 4.9 2.7 7.05 7.6 7.6-4.9.55-7.05 2.7-7.6 7.6-.55-4.9-2.7-7.05-7.6-7.6 4.9-.55 7.05-2.7 7.6-7.6Z"/><path d="M19.2 15.9c.22 1.9 1 2.68 2.9 2.9-1.9.22-2.68 1-2.9 2.9-.22-1.9-1-2.68-2.9-2.9 1.9-.22 2.68-1 2.9-2.9Z"/></svg>
+                </span>
+                <div class="consent-head-text">
+                  <span class="consent-title">Aurora AI</span>
+                  <span class="consent-status"><i></i>승인을 기다리는 중</span>
+                </div>
+              </div>
+
+              <div class="consent-req">
+                <span class="consent-label">요청</span>
+                <p class="consent-req-title">‘다운로드’ 폴더 정리</p>
+                <p class="consent-req-body">파일 12개를 유형별로 ‘문서’ 안의 새 폴더에 정리합니다.</p>
+              </div>
+
+              <ul class="consent-list">
+                <li><span class="consent-tag">읽기</span><span>‘다운로드’의 파일 12개 확인</span></li>
+                <li><span class="consent-tag">쓰기</span><span>App Space에만 쓰기</span></li>
+                <li><span class="consent-tag">이동</span><span>다운로드 → 문서 / 정리됨</span></li>
+              </ul>
+
+              <p class="consent-note">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5.5 6v5c0 4.2 2.7 7.9 6.5 9.2 3.8-1.3 6.5-5 6.5-9.2V6L12 3.5Z"/><path d="m9.2 11.8 2 2 3.8-3.8"/></svg>
+                <span>당신의 App Space에만 영향 · 모든 쓰기를 감사 로그에 기록</span>
+              </p>
+
+              <div class="consent-actions">
+                <span class="consent-btn">취소</span>
+                <span class="consent-btn consent-btn--primary">허용하고 실행</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <ul class="trust-metrics">
+          <li class="trust-metric reveal">
+            <span class="metric-value">App Space</span>
+            <h3>독립된 앱 공간</h3>
+            <p>user / PID / IPC / UTS / cgroup 네임스페이스, 전용 /tmp, capabilities 없음.</p>
+          </li>
+          <li class="trust-metric reveal">
+            <span class="metric-value">/usr 읽기 전용</span>
+            <h3>불변 시스템 이미지</h3>
+            <p>시스템 파티션은 읽기 전용이며 앱은 시스템 파일을 바꿀 수 없습니다.</p>
+          </li>
+          <li class="trust-metric reveal">
+            <span class="metric-value">기본 거부</span>
+            <h3>네트워크와 기능을 항목별로 허용</h3>
+            <p>seccomp 거부 목록과 필터링된 D-Bus가 XDG 포털과 명시된 서비스만 노출합니다.</p>
+          </li>
+          <li class="trust-metric reveal">
+            <span class="metric-value">Ed25519</span>
+            <h3>서명된 정책과 이미지</h3>
+            <p>정책과 시스템 이미지는 서명을 검증하며 업그레이드로 다운그레이드할 수 없습니다.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section architecture" id="architecture">
+      <div class="container">
+        <div class="arch-grid">
+          <div class="arch-copy reveal">
+            <p class="eyebrow">04 / 아키텍처</p>
+            <h2 class="section-title"><span>커널에서 픽셀까지,</span><strong>모두 통제합니다.</strong></h2>
+            <p class="arch-lead">합성기는 Smithay 위에서 Rust로 작성했습니다. <code>/usr</code>는 불변 bootc 이미지라 시스템 업데이트가 원자적으로 전달되고 롤백할 수 있습니다. 서드파티 앱은 Flatpak, bubblewrap, XDG 포털 뒤에서 실행됩니다.</p>
+            <p class="arch-body">셸, 설정, 터미널, 파일은 자체 Wayland 클라이언트로 합성기의 모션과 텍스트 렌더링을 공유합니다. X11 앱은 XWayland를 통해 평소처럼 합성됩니다.</p>
+            <ul class="chips" aria-label="Stack">
+              <li class="chip">Rust</li>
+              <li class="chip">Smithay</li>
+              <li class="chip">Wayland</li>
+              <li class="chip">GLES</li>
+              <li class="chip">Fedora 44 bootc</li>
+              <li class="chip">Flatpak</li>
+              <li class="chip">bubblewrap</li>
+              <li class="chip">XDG Portals</li>
+              <li class="chip">XWayland</li>
+              <li class="chip">fcitx5</li>
+              <li class="chip">seccomp</li>
+            </ul>
+            <div class="arch-links">
+              <a class="text-link" href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener">
+                <span>소스 코드 보기</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="text-link" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+                <span>릴리스 및 변경 기록</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <aside class="stack reveal" aria-label="시스템 계층">
+            <div class="stack-head">
+              <span class="stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 8 4.5-8 4.5-8-4.5L12 4Z"/><path d="m4 12.5 8 4.5 8-4.5"/></svg></span>
+              <span>시스템 계층</span>
+              <span class="stack-tag">Aurora · bootc</span>
+            </div>
+            <ol class="stack-layers">
+              <li class="stack-layer"><span class="layer-index">04</span><span class="layer-tag">앱</span><code>Flatpak · XWayland · XDG Portals</code></li>
+              <li class="stack-layer"><span class="layer-index">03</span><span class="layer-tag">데스크톱</span><code>aurora-shell · Files · Settings · Terminal · AI</code></li>
+              <li class="stack-layer"><span class="layer-index">02</span><span class="layer-tag">합성기</span><code>aurora-comp · Smithay · Wayland · GLES</code></li>
+              <li class="stack-layer"><span class="layer-index">01</span><span class="layer-tag">시스템</span><code>Fedora 44 bootc · 읽기 전용 /usr · 서명된 이미지</code></li>
+            </ol>
+            <div class="stack-foot">
+              <span><i aria-hidden="true"></i>원자적 업데이트 · 롤백 가능</span>
+              <code>just verify</code>
+            </div>
+          </aside>
+        </div>
+
+        <div class="update-flow reveal">
+          <h3>업데이트는 트랜잭션처럼.</h3>
+          <ol class="update-steps">
+            <li class="update-step">
+              <span class="step-num">01</span>
+              <h4>검증</h4>
+              <p>시스템이 받아들이기 전에 이미지 서명과 무결성을 확인합니다.</p>
+            </li>
+            <li class="update-step">
+              <span class="step-num">02</span>
+              <h4>준비</h4>
+              <p>현재 세션을 방해하지 않고 새 배포를 백그라운드에서 내려받아 준비합니다.</p>
+            </li>
+            <li class="update-step">
+              <span class="step-num">03</span>
+              <h4>전환 또는 롤백</h4>
+              <p>재부팅해 새 버전으로 들어가고, 필요하면 이전 배포로 돌아갑니다.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section download" id="download">
+      <div class="container">
+        <div class="download-panel reveal">
+          <div class="download-bg" aria-hidden="true"></div>
+          <div class="download-copy">
+            <p class="eyebrow">05 / 시작하기</p>
+            <h2><span>한 번 부팅하면,</span><strong>조용히 일하게 됩니다.</strong></h2>
+            <p>Aurora는 현재 실험적 미리보기입니다. Live ISO를 내려받아 가상 머신이나 예비 기기에서 체험해 보세요. GPU에 맞춰 범용 이미지나 NVIDIA 드라이버 이미지를 고르면 됩니다.</p>
+            <div class="download-actions">
+              <a class="btn btn-primary" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2M5 19h14"/></svg>
+                <span>Live ISO 다운로드</span>
+              </a>
+              <a class="btn btn-ghost-dark" href="https://github.com/whitecostume/aurora-linux/blob/main/docs/install.md" target="_blank" rel="noopener">
+                <span>설치 가이드 읽기</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <p class="download-note">실험적 미리보기 · x86-64 · 핵심 코드 Apache-2.0</p>
+          </div>
+
+          <div class="download-variants">
+            <p class="variants-label">사용 가능한 이미지</p>
+            <a class="variant" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+              <strong>범용</strong>
+              <small>Intel · AMD · 가상 머신 · Nouveau</small>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="variant" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+              <strong>NVIDIA 오픈</strong>
+              <small>Turing 및 최신</small>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="variant" href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">
+              <strong>NVIDIA R580</strong>
+              <small>Pascal 및 GTX 10 시리즈</small>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -219,18 +548,57 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="brand" href="#top">
-        <img src="../assets/img/studio-mark.png" width="26" height="26" alt="">
-        <span>Aurora <span class="brand-suffix">Linux</span></span>
-      </a>
-      <nav aria-label="바닥글 탐색">
-        <a href="https://github.com/whitecostume/aurora-linux/wiki">Wiki</a>
-        <a href="https://github.com/whitecostume/aurora-linux">프로젝트 소스</a>
-        <a href="https://github.com/whitecostume/Aurora_Linux_Web">웹사이트 소스</a>
-      </nav>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Aurora">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6c.55 4.9 2.7 7.05 7.6 7.6-4.9.55-7.05 2.7-7.6 7.6-.55-4.9-2.7-7.05-7.6-7.6 4.9-.55 7.05-2.7 7.6-7.6Z"/><path d="M19.2 15.9c.22 1.9 1 2.68 2.9 2.9-1.9.22-2.68 1-2.9 2.9-.22-1.9-1-2.68-2.9-2.9 1.9-.22 2.68-1 2.9-2.9Z"/></svg>
+            </span>
+            <span class="brand-name">Aurora</span>
+            <span class="brand-sub">Linux</span>
+          </a>
+          <p>Rust와 Smithay로 만들고 Fedora bootc를 기반으로 한 조용한 Linux 데스크톱 배포판.</p>
+        </div>
+
+        <nav class="footer-col" aria-label="제품">
+          <h3>제품</h3>
+          <ul>
+            <li><a href="#design">디자인</a></li>
+            <li><a href="#experience">경험</a></li>
+            <li><a href="#trust">보안</a></li>
+            <li><a href="#architecture">아키텍처</a></li>
+            <li><a href="#download">다운로드</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="리소스">
+          <h3>리소스</h3>
+          <ul>
+            <li><a href="https://github.com/whitecostume/aurora-linux/releases" target="_blank" rel="noopener">릴리스 및 변경 기록</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux/blob/main/docs/install.md" target="_blank" rel="noopener">설치 가이드</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux" target="_blank" rel="noopener">소스 코드</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux/wiki" target="_blank" rel="noopener">문서 및 Wiki</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="프로젝트">
+          <h3>프로젝트</h3>
+          <ul>
+            <li><a href="https://github.com/whitecostume" target="_blank" rel="noopener">whitecostume</a></li>
+            <li><a href="https://github.com/whitecostume/aurora-linux/graphs/contributors" target="_blank" rel="noopener">기여자</a></li>
+            <li><a href="https://github.com/whitecostume/Aurora_Linux_Web" target="_blank" rel="noopener">사이트 소스</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Aurora contributors · 모든 권리 보유</p>
+        <p>핵심 코드 Apache-2.0 · 정적 사이트 · GitHub Pages 호스팅</p>
+      </div>
     </div>
   </footer>
+
   <script src="../assets/js/main.js" defer></script>
 </body>
 </html>

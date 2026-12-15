@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Aurora — Open Graph card</title>
+<style>
+  @font-face {
+    font-family: "Inter";
+    src: url("../assets/fonts/inter-var.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: "Aurora Sans SC";
+    src: url("../assets/fonts/noto-sans-sc-site.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("../assets/fonts/jetbrains-mono-regular.woff2") format("woff2");
+    font-weight: 400;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    font-family: "Inter", "Aurora Sans SC", sans-serif;
+    background: #04070a;
+    color: #edf6f2;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 55% 62% at 92% 8%, rgba(61, 219, 160, 0.16), transparent 66%),
+      radial-gradient(ellipse 48% 55% at 78% 100%, rgba(64, 110, 255, 0.16), transparent 70%),
+      #04070a;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.2px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 70% at 86% 10%, #000, transparent 72%);
+    opacity: 0.4;
+  }
+  .brand {
+    position: absolute;
+    top: 58px;
+    left: 64px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #406eff 0%, #8b5cf6 52%, #22c58a 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 22px -8px rgba(64, 110, 255, 0.6);
+  }
+  .mark svg { width: 23px; height: 23px; fill: #fff; }
+  .brand-name { font-size: 23px; font-weight: 650; letter-spacing: -0.03em; }
+  .brand-sub {
+    margin-left: 3px;
+    padding-left: 12px;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: #8fa39b;
+  }
+  .copy {
+    position: absolute;
+    left: 64px;
+    top: 150px;
+    width: 560px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 30px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    color: #c2d1cb;
+  }
+  .kicker i { width: 6px; height: 6px; border-radius: 50%; background: #3ddba0; }
+  h1 {
+    margin: 24px 0 0;
+    font-size: 66px;
+    line-height: 1.08;
+    font-weight: 320;
+    letter-spacing: -0.035em;
+  }
+  h1 em { display: block; font-style: normal; font-weight: 640; color: #3ddba0; }
+  p {
+    margin: 24px 0 0;
+    max-width: 500px;
+    font-size: 18px;
+    line-height: 1.75;
+    color: #a9bdb5;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: #8fa39b;
+  }
+  .meta i { width: 3px; height: 3px; border-radius: 50%; background: #3ddba0; opacity: 0.8; }
+  .shot {
+    position: absolute;
+    top: 166px;
+    right: -46px;
+    width: 608px;
+    padding: 8px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 46px 90px -24px rgba(0, 0, 0, 0.92);
+  }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 14px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24"><path d="M12 2.6c.55 4.9 2.7 7.05 7.6 7.6-4.9.55-7.05 2.7-7.6 7.6-.55-4.9-2.7-7.05-7.6-7.6 4.9-.55 7.05-2.7 7.6-7.6Z"/><path d="M19.2 15.9c.22 1.9 1 2.68 2.9 2.9-1.9.22-2.68 1-2.9 2.9-.22-1.9-1-2.68-2.9-2.9 1.9-.22 2.68-1 2.9-2.9Z"/></svg></span>
+      <span class="brand-name">Aurora</span>
+      <span class="brand-sub">LINUX</span>
+    </div>
+    <div class="copy">
+      <span class="kicker"><i></i>实验性预览 · 基于 Fedora Linux 44 bootc</span>
+      <h1>安静、快速，<em>把桌面交给键盘。</em></h1>
+      <p>用 Rust 与 Smithay 构建的 Linux 桌面发行版。</p>
+      <div class="meta"><span>Rust + Smithay</span><i></i><span>Wayland</span><i></i><span>Fedora 44 bootc</span></div>
+    </div>
+    <div class="shot"><img src="../assets/img/desktop-dark-1440.webp" alt=""></div>
+  </div>
+</body>
+</html>
